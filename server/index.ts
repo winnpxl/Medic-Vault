@@ -1,27 +1,18 @@
+import { workspaceApi } from './workspaces';
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
 import { fileURLToPath } from "url";
-import { requireAuth, requireRole } from "./auth";
+import { requireAuth } from "./auth";
 import { config } from "./config";
 import { checkDatabaseReadiness, dbDriver, runMigrations } from "./db/client";
 import { seedDemoPatientsIfEmpty } from "./db/seed";
 import { errorHandler, notFoundHandler } from "./errors";
 import { applyObservabilityMiddleware, initializeMonitoring } from "./observability";
-import { logAuditEvent } from "./repositories/audit-repository";
-import { findPatients, getPatientStats } from "./repositories/patient-repository";
 import { applySecurityMiddleware } from "./security";
-import { patientQuerySchema } from "./validation";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-function getClientIp(forwardedFor: string | undefined, fallbackIp: string | undefined): string | undefined {
-  if (forwardedFor) {
-    return forwardedFor.split(",")[0]?.trim();
-  }
-  return fallbackIp;
-}
 
 export async function createApp() {
   const app = express();
@@ -60,45 +51,10 @@ export async function createApp() {
   const api = express.Router();
   api.use(requireAuth);
 
-  api.get("/patients", async (req, res, next) => {
-    try {
-      const query = patientQuerySchema.parse(req.query);
-      const patients = await findPatients(query);
-      if (req.user) {
-        await logAuditEvent({
-          actorUid: req.user.uid,
-          actorEmail: req.user.email,
-          actorRole: req.user.role,
-          action: "patients.list",
-          resourceType: "patient",
-          metadata: query,
-          ipAddress: getClientIp(req.header("x-forwarded-for"), req.ip),
-          userAgent: req.header("user-agent"),
-        });
-      }
-      res.json(patients);
-    } catch (error) {
-      next(error);
-    }
-  });
-
-  api.get("/stats", requireRole(["super_admin", "admin"]), async (req, res, next) => {
-    try {
-      if (req.user) {
-        await logAuditEvent({
-          actorUid: req.user.uid,
-          actorEmail: req.user.email,
-          actorRole: req.user.role,
-          action: "stats.read",
-          resourceType: "dashboard_stats",
-          ipAddress: getClientIp(req.header("x-forwarded-for"), req.ip),
-          userAgent: req.header("user-agent"),
-        });
-      }
-      res.json(await getPatientStats());
-    } catch (error) {
-      next(error);
-    }
+  api.use(workspaceApi);
+  // Legacy global demo data must never be exposed to signed-in real accounts.
+  api.get(['/patients', '/stats'], (_req, res) => {
+    res.status(410).json({ error: 'Select a workspace to access records.' });
   });
   app.use("/api", api);
 
@@ -127,7 +83,7 @@ async function startServer() {
   // Single replica for now, so migrating on boot is safe. With several replicas,
   // move this to a Railway pre-deploy command (`npm run db:migrate`).
   await runMigrations();
-  if (process.env.SEED_DEMO_DATA !== "false") {
+  if (!config.isProduction && process.env.SEED_DEMO_DATA === "true") {
     const seeded = await seedDemoPatientsIfEmpty();
     if (seeded > 0) console.log(`Seeded ${seeded} demo patients`);
   }

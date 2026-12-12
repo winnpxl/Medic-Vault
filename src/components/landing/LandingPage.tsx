@@ -387,7 +387,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
               {
                 icon: ShieldCheck,
                 title: "Bank-Level Security",
-                description: "Military-grade encryption and compliance with healthcare security standards.",
+                description: "Keep personal and institution workspaces separate, with explicit access permissions.",
               },
             ].map((feature, idx) => (
               <motion.div

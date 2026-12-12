@@ -1,110 +1,15 @@
 /* @vitest-environment jsdom */
-import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import type { ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const mockFetchPatients = vi.fn();
-const mockFetchStats = vi.fn();
-
-vi.mock("./api/patients", () => ({
-  fetchPatients: () => mockFetchPatients(),
-  fetchStats: () => mockFetchStats(),
-}));
-
-const adminUser = {
-  uid: "smoke-user-1",
-  email: "admin@example.com",
-  displayName: "Smoke Admin",
-  role: "super_admin",
-  createdAt: new Date().toISOString(),
-  lastLogin: new Date().toISOString(),
-};
-let mockUser: typeof adminUser | null = adminUser;
-
-vi.mock("./contexts/AuthContext", () => ({
-  AuthProvider: ({ children }: { children: ReactNode }) => children,
-  useAuth: () => ({
-    user: mockUser,
-    loading: false,
-    signOut: vi.fn(),
-    signIn: vi.fn(),
-    signUp: vi.fn(),
-    resetPassword: vi.fn(),
-    signInWithGoogle: vi.fn(),
-  }),
-}));
-
-vi.mock("motion/react", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("motion/react")>()),
-  AnimatePresence: ({ children }: { children: ReactNode }) => children,
-}));
-
-import App from "./App";
-
-describe("app smoke flow", () => {
-  beforeEach(() => {
-    mockUser = adminUser;
-    window.history.replaceState(null, "", "/");
-    mockFetchPatients.mockReset();
-    mockFetchStats.mockReset();
-
-    mockFetchPatients.mockResolvedValue([
-      {
-        id: "PT000001",
-        name: "Sarah Tonelly",
-        age: 24,
-        status: "Discharged",
-        files: 18,
-        department: "Cardiology",
-        lastUpdated: "Sat, Aug 16, 2025",
-      },
-    ]);
-    mockFetchStats.mockResolvedValue({
-      recentlyAccessed: 1,
-      pendingReviews: 0,
-      externalShares: 0,
-      accessAlerts: 0,
-    });
-  });
-
-  it("loads authenticated dashboard, shows patients, and opens patient profile", async () => {
-    const { container } = render(<App />);
-
-    expect(await screen.findByRole("heading", { name: "Dashboard" })).toBeInTheDocument();
-    const matches = await screen.findAllByText("Sarah Tonelly");
-    expect(matches.length).toBeGreaterThan(0);
-
-    const row = container.querySelector("tbody tr");
-    expect(row).not.toBeNull();
-    fireEvent.click(row as Element);
-
-    await waitFor(() => {
-      expect(screen.getByText("Patient ID")).toBeInTheDocument();
-      expect(screen.getByText("PT000001")).toBeInTheDocument();
-    });
-    expect(window.location.pathname).toBe("/app/patients/PT000001");
-  });
-
-  it("opens a patient profile directly from its URL", async () => {
-    window.history.replaceState(null, "", "/app/patients/PT000001");
-    render(<App />);
-
-    await waitFor(() => {
-      expect(screen.getByText("Patient ID")).toBeInTheDocument();
-      expect(screen.getByText("PT000001")).toBeInTheDocument();
-    });
-  });
-
-  it("sends signed-out visitors from /app to the login screen", async () => {
-    mockUser = null;
-    window.history.replaceState(null, "", "/app/patients");
-    const { container } = render(<App />);
-
-    await waitFor(() => {
-      expect(window.location.pathname).toBe("/login");
-      expect(container.querySelector('input[type="email"]')).not.toBeNull();
-    });
-    expect(mockFetchPatients).not.toHaveBeenCalled();
-  });
+import '@testing-library/jest-dom/vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ReactNode } from 'react';
+const state = vi.hoisted(() => ({ signedIn: true }));
+vi.mock('./contexts/AuthContext', () => ({ AuthProvider: ({children}: {children: ReactNode}) => children, useAuth: () => ({ user: state.signedIn ? {uid:'test',displayName:'Alice',email:'alice@example.com',role:'staff',emailVerified:true} : null,loading:false,signOut:vi.fn(),signIn:vi.fn(),signUp:vi.fn(),resetPassword:vi.fn(),signInWithGoogle:vi.fn(),saveProfile:vi.fn() }) }));
+vi.mock('./api/workspaces', () => ({ workspaceRequest: vi.fn(async (path: string) => path === '/workspaces' ? [{id:'personal:test',name:'Personal workspace',kind:'personal',role:'owner',status:'active',details:{}}] : []) }));
+import App from './App';
+describe('workspace application', () => {
+  beforeEach(() => { state.signedIn=true; sessionStorage.clear(); window.history.replaceState(null,'','/app'); });
+  it('shows workspace identity and an honest persisted-data empty state', async () => { render(<App />); expect(await screen.findByRole('heading',{name:'Your workspace'})).toBeInTheDocument(); expect(screen.getByLabelText('Workspace')).toBeInTheDocument(); expect(await screen.findByText('No personal record yet')).toBeInTheDocument(); fireEvent.click(screen.getByRole('button',{name:'Create my record'})); expect(await screen.findByRole('button',{name:'Save my record'})).toBeInTheDocument(); });
+  it('makes profile accessible without organization privileges', async () => { window.history.replaceState(null,'','/app/settings'); render(<App />); expect(await screen.findByRole('heading',{name:'My profile'})).toBeInTheDocument(); expect(screen.getByLabelText('Display name')).toHaveValue('Alice'); expect(screen.getByRole('button',{name:'Save changes'})).toBeDisabled(); });
+  it('redirects unauthenticated deep links to sign in', async () => { state.signedIn=false; render(<App />); expect(await screen.findByRole('button',{name:'Sign in with Google'})).toBeInTheDocument(); expect(window.location.pathname).toBe('/login'); });
 });

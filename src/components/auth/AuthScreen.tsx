@@ -10,7 +10,7 @@ interface AuthScreenProps {
 
 export function AuthScreen({ onBack }: AuthScreenProps) {
   const [isLogin, setIsLogin] = useState(true);
-  const [title, setTitle] = useState('mr');
+  const [intent, setIntent] = useState<'individual' | 'organization'>(() => sessionStorage.getItem('account-intent') === 'organization' ? 'organization' : 'individual');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -141,7 +141,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                 ? 'Enter your email to receive a password reset link'
                 : isLogin
                   ? 'Sign in to access your dashboard'
-                  : 'Use your work email to create your Medic Vault account.'}
+                  : 'Create your personal sign-in. Organization setup comes after sign-in.'}
             </p>
           </div>
 
@@ -188,21 +188,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {!isLogin && !showForgotPassword && (
-              <div className="space-y-2">
-                <label className="text-xs font-medium tracking-wide uppercase text-gray-400">Title</label>
-                <select
-                  className="w-full bg-navy-900/60 border border-white/10 rounded-xl py-3 px-4 text-sm text-white/95 focus:outline-none focus:ring-2 focus:ring-orange-primary/35 focus:border-orange-primary/45 transition-all"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                >
-                  <option value="mr">Mr.</option>
-                  <option value="mrs">Mrs.</option>
-                  <option value="ms">Ms.</option>
-                  <option value="dr">Dr.</option>
-                </select>
-              </div>
-            )}
+            {!isLogin && !showForgotPassword && <fieldset className="space-y-3"><legend>How will you use Medic Vault?</legend>{(['individual','organization'] as const).map(value => <label className="block p-3 border border-white/15 rounded-lg" key={value}><input type="radio" name="intent" checked={intent === value} onChange={() => { setIntent(value); sessionStorage.setItem('account-intent', value); }} /> {value === 'individual' ? 'Individual — your personal workspace' : 'Hospital, clinic, or health institution — a separate organization workspace'}</label>)}<p className="text-sm text-gray-400">You can join or set up an organization later. Organization access requires activation; it is not granted by registering.</p></fieldset>}
 
             {!isLogin && !showForgotPassword && (
               <div className="space-y-2">
@@ -273,20 +259,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
               </div>
             )}
 
-            {!isLogin && !showForgotPassword && (
-              <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
-                <input
-                  type="checkbox"
-                  id="updates"
-                  checked={receiveUpdates}
-                  onChange={(e) => setReceiveUpdates(e.target.checked)}
-                  className="mt-1 w-4 h-4 rounded border-white/20 bg-navy-900 text-orange-primary focus:ring-orange-primary"
-                />
-                <label htmlFor="updates" className="text-sm text-gray-300/90 leading-relaxed">
-                  Receive occasional Medic Vault product updates.
-                </label>
-              </div>
-            )}
+
 
             {error && (
               <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-sm text-red-400">

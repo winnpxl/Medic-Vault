@@ -8,6 +8,41 @@
       "when": 1794311057218,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797039568658,
+      "tag": "0001_sweet_triton",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797039694271,
+      "tag": "0002_short_forge",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797040013861,
+      "tag": "0003_dark_ink",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797060137735,
+      "tag": "0004_hot_xavin",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797060597777,
+      "tag": "0005_chubby_wolf_cub",
+      "breakpoints": true
     }
   ]
 }

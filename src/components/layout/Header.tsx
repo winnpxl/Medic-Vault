@@ -29,9 +29,7 @@ export function Header({ searchQuery, onSearchChange, onNotificationsOpen, onEme
           className="relative p-2 text-gray-400 hover:text-white transition-colors light-mode:text-gray-600 light-mode:hover:text-gray-900"
         >
           <Bell className="w-5 h-5" />
-          <span className="absolute top-1 right-1 w-4 h-4 bg-orange-primary text-[10px] font-bold text-white rounded-full flex items-center justify-center border-2 border-navy-950 light-mode:border-white">
-            4
-          </span>
+
         </button>
         <button 
           onClick={onEmergencyAccess}

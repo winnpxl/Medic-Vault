@@ -16,7 +16,10 @@ service cloud.firestore {
       // Users may update their own profile, but never their role.
       allow update: if request.auth != null
         && request.auth.uid == uid
-        && request.resource.data.role == resource.data.role;
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'photoData', 'lastLogin'])
+        && (!('displayName' in request.resource.data) || (request.resource.data.displayName is string && request.resource.data.displayName.size() > 0 && request.resource.data.displayName.size() <= 160))
+        && (!('photoData' in request.resource.data) || request.resource.data.photoData == null || (request.resource.data.photoData is string && request.resource.data.photoData.size() <= 200000 && request.resource.data.photoData.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+')));
 
       allow delete: if false;
     }

@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import {
   createUserWithEmailAndPassword,
@@ -7,6 +8,7 @@ import {
   sendPasswordResetEmail,
   signInWithPopup,
   GoogleAuthProvider,
+  sendEmailVerification,
   User as FirebaseUser,
 } from 'firebase/auth';
 import type { DocumentData } from 'firebase/firestore';
@@ -30,6 +32,7 @@ interface AuthProviderProps {
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -44,6 +47,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     // profile (with role) is known. onAuthStateChanged always fires once on startup.
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser: FirebaseUser | null) => {
       if (!firebaseUser) {
+        queryClient.clear();
         setUser(null);
         setLoading(false);
         return;
@@ -56,7 +60,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const toUser = (data: DocumentData): User => ({
         uid: firebaseUser.uid,
         email: firebaseUser.email || '',
+        emailVerified: firebaseUser.emailVerified,
         displayName: data.displayName || '',
+        photoData: data.photoData || null,
         role: data.role || 'staff',
         createdAt: data.createdAt || new Date().toISOString(),
         lastLogin: new Date().toISOString(),
@@ -86,6 +92,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
           // Update last login asynchronously (don't wait for it)
           fs.setDoc(ref, { lastLogin: new Date().toISOString() }, { merge: true }).catch(console.error);
         }
+        if (!fresh.exists()) {
+          const profile = { uid: firebaseUser.uid, email: firebaseUser.email || '', displayName: firebaseUser.displayName || '', role: 'staff', createdAt: new Date().toISOString() };
+          await fs.setDoc(ref, profile);
+          if (stillCurrent()) setUser(toUser(profile));
+        }
         // No profile document: leave state alone. During sign-up this listener fires
         // before signUp() has written the profile, and signUp() sets the user itself.
       } catch (error) {
@@ -105,6 +116,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const newUser: User = {
       uid: userCredential.user.uid,
       email,
+      emailVerified: userCredential.user.emailVerified,
       displayName,
       role,
       createdAt: new Date().toISOString(),
@@ -114,6 +126,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     const { fs, db } = await loadFirestore();
     await fs.setDoc(fs.doc(db, 'users', userCredential.user.uid), newUser);
     setUser(newUser);
+    await sendEmailVerification(userCredential.user);
   };
 
   const signIn = async (email: string, password: string) => {
@@ -143,6 +156,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
       const newUser: User = {
         uid: firebaseUser.uid,
         email: firebaseUser.email || '',
+        emailVerified: firebaseUser.emailVerified,
         displayName: firebaseUser.displayName || '',
         role: 'staff', // Default role for Google sign-in users
         createdAt: new Date().toISOString(),
@@ -153,7 +167,18 @@ export function AuthProvider({ children }: AuthProviderProps) {
     }
   };
 
+  const saveProfile = async (displayName: string, photoData: string | null) => {
+    const current = auth.currentUser;
+    if (!current || !user) throw new Error('Sign in again to update your profile.');
+    if (!displayName.trim() || displayName.trim().length > 160) throw new Error('Enter a name between 1 and 160 characters.');
+    if (photoData && (!photoData.startsWith('data:image/jpeg;base64,') || photoData.length > 200000)) throw new Error('Choose a smaller picture.');
+    const { fs, db } = await loadFirestore();
+    await fs.updateDoc(fs.doc(db, 'users', current.uid), { displayName: displayName.trim(), photoData });
+    if (auth.currentUser?.uid === current.uid) setUser(prev => prev ? { ...prev, displayName: displayName.trim(), photoData } : prev);
+  };
+
   const value: AuthContextType = {
+    saveProfile,
     user,
     loading,
     signIn,

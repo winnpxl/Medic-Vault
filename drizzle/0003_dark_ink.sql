@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "membership_workspace_user_unique" ON "memberships" USING btree ("workspace_id","uid");

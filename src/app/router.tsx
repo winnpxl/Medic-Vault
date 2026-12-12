@@ -1,3 +1,4 @@
+import { WorkspaceGate } from './WorkspaceGate';
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
@@ -22,6 +23,7 @@ const PublicFolderPage = page('PublicFolderPage');
 const ActivityPage = page('ActivityPage');
 const SettingsPage = page('SettingsPage');
 const PlaceholderPage = page('PlaceholderPage');
+const InvitationPage = page('InvitationEntry');
 
 function FullScreenLoader() {
   return (
@@ -116,11 +118,13 @@ export function createAppRouter() {
         {
           element: (
             <Loadable>
-              <AppLayout />
+              <WorkspaceGate><AppLayout /></WorkspaceGate>
             </Loadable>
           ),
           children: [
             { index: true, element: <PageLoadable><DashboardPage /></PageLoadable> },
+            { path: 'organization', element: <PageLoadable><DashboardPage /></PageLoadable> },
+            { path: 'join', element: <PageLoadable><InvitationPage /></PageLoadable> },
             { path: 'patients', element: <PageLoadable><PatientsPage /></PageLoadable> },
             { path: 'patients/:patientId', element: <PageLoadable><PatientProfilePage /></PageLoadable> },
             { path: 'departments', element: <PageLoadable><DepartmentsPage /></PageLoadable> },

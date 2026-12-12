@@ -370,8 +370,7 @@ export function AddPatientModal({ onClose, onAdd }: AddPatientModalProps) {
 
       <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
         <p className="text-xs text-blue-800">
-          <strong>Note:</strong> All patient information is confidential and will be stored securely
-          in compliance with HIPAA regulations.
+          <strong>Note:</strong> This legacy form is not used by the current workspace flow.
         </p>
       </div>
 

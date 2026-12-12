@@ -53,6 +53,8 @@ export interface User {
   uid: string;
   email: string;
   displayName: string;
+  photoData?: string | null;
+  emailVerified?: boolean;
   role: UserRole;
   createdAt: string;
   lastLogin: string;
@@ -66,4 +68,5 @@ export interface AuthContextType {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   signInWithGoogle: () => Promise<void>;
+  saveProfile: (displayName: string, photoData: string | null) => Promise<void>;
 }

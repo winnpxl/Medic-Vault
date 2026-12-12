@@ -1,0 +1,1 @@
+ALTER TABLE "workspace_patients" ADD CONSTRAINT "workspace_patients_workspace_id_unique" UNIQUE("workspace_id");
