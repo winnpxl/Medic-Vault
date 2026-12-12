@@ -1,17 +1,5 @@
 import { useState, useEffect } from 'react';
-import {
-  ChevronLeft,
-  Search,
-  Upload,
-  Download,
-  Share2,
-  Trash2,
-  FileText,
-  Clock,
-  Eye,
-  SearchX,
-  X,
-} from 'lucide-react';
+import { CaretLeft as ChevronLeft, MagnifyingGlass as Search, Upload, Download, ShareNetwork as Share2, Trash as Trash2, FileText, Clock, Eye, MagnifyingGlassMinus as SearchX, X } from '@phosphor-icons/react';
 import { EmptyState } from '../common/EmptyState';
 
 interface PublicFolderDetailViewProps {

@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  ChevronLeft,
-  Search,
-  FileText,
-  Download,
-  Share2,
-  Trash2,
-  MoreHorizontal,
-  Filter,
-  ArrowUpDown,
-} from 'lucide-react';
+import { CaretLeft as ChevronLeft, MagnifyingGlass as Search, FileText, Download, ShareNetwork as Share2, Trash as Trash2, DotsThree as MoreHorizontal, Funnel as Filter, ArrowsDownUp as ArrowUpDown } from '@phosphor-icons/react';
 
 interface FolderDetailViewProps {
   folderName: string;

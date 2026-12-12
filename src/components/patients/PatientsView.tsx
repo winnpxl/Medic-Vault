@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, UserPlus } from 'lucide-react';
+import { Plus, UserPlus } from '@phosphor-icons/react';
 import { Patient } from '../../types';
 import { PatientTable } from './PatientTable';
 

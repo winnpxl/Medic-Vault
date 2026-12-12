@@ -1,14 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  ShieldCheck,
-  ChevronDown,
-  Plus,
-  LogOut,
-  UserCircle,
-  File,
-  FolderTree,
-} from 'lucide-react';
+import { ShieldCheck, CaretDown as ChevronDown, Plus, SignOut as LogOut, UserCircle, File, TreeStructure as FolderTree } from '@phosphor-icons/react';
 import { SIDEBAR_ITEMS } from '../../constants';
 import { useAuth } from '../../contexts/AuthContext';
 

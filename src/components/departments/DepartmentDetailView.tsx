@@ -1,17 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import {
-  ChevronLeft,
-  Users,
-  FileText,
-  BarChart3,
-  Search,
-  Plus,
-  LayoutDashboard,
-  FolderTree,
-  MoreHorizontal,
-  History,
-} from 'lucide-react';
+import { CaretLeft as ChevronLeft, Users, FileText, ChartBar as BarChart3, MagnifyingGlass as Search, Plus, SquaresFour as LayoutDashboard, TreeStructure as FolderTree, DotsThree as MoreHorizontal, ClockCounterClockwise as History } from '@phosphor-icons/react';
 import { EmptyState } from '../common/EmptyState';
 import { Patient } from '../../types';
 import { DEPARTMENTS } from '../../constants';

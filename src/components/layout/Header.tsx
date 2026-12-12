@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Bell, AlertTriangle } from 'lucide-react';
+import { MagnifyingGlass as Search, Bell, Warning as AlertTriangle } from '@phosphor-icons/react';
 
 interface HeaderProps {
   searchQuery: string;

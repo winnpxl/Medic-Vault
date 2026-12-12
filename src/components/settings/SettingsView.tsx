@@ -1,17 +1,5 @@
 import { useState } from 'react';
-import { 
-  User, 
-  Bell, 
-  Shield, 
-  Lock, 
-  Database, 
-  Users, 
-  Building2,
-  FileText,
-  Activity,
-  Settings as SettingsIcon,
-  ChevronRight
-} from 'lucide-react';
+import { User, Bell, Shield, LockSimple as Lock, Database, Users, Buildings as Building2, FileText, Pulse as Activity, GearSix as SettingsIcon, CaretRight as ChevronRight } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/AuthContext';
 
 interface SettingsViewProps {

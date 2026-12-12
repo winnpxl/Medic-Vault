@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Plus, Settings } from 'lucide-react';
+import { Plus, GearSix as Settings } from '@phosphor-icons/react';
 
 interface NotificationPanelProps {
   onClose: () => void;

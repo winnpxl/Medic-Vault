@@ -1,20 +1,5 @@
 import { useState, useEffect } from 'react';
-import { 
-  Download, 
-  Search, 
-  ChevronDown, 
-  Grid3x3, 
-  List,
-  FileText,
-  UserCheck,
-  AlertTriangle,
-  Clock,
-  User,
-  Shield,
-  Activity as ActivityIcon,
-  SearchX,
-  X,
-} from 'lucide-react';
+import { Download, MagnifyingGlass as Search, CaretDown as ChevronDown, GridNine as Grid3x3, List, FileText, UserCheck, Warning as AlertTriangle, Clock, User, Shield, Pulse as ActivityIcon, MagnifyingGlassMinus as SearchX, X } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/AuthContext';
 import { EmptyState } from '../common/EmptyState';
 

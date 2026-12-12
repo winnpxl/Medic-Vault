@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertTriangle, LockOpen, Search } from 'lucide-react';
+import { Warning as AlertTriangle, LockSimpleOpen as LockOpen, MagnifyingGlass as Search } from '@phosphor-icons/react';
 
 interface GrantEmergencyAccessModalProps {
   onClose: () => void;

@@ -5,7 +5,7 @@ import { PersonalProfile } from '../components/settings/PersonalProfile';
 export function DashboardPage() { return <WorkspaceRecords dashboard />; }
 export function PatientsPage() { return <WorkspaceRecords />; }
 export function PatientProfilePage() { return <WorkspaceRecords />; }
-function FutureArea({label}: {label: string}) { const navigate = useNavigate(); return <div className="p-8 space-y-4"><h1 className="text-2xl font-bold">{label}</h1><p>This capability is not available in the initial release.</p><button className="btn-secondary" onClick={()=>navigate('/app')}>Back to my workspace</button></div>; }
+function FutureArea({label}: {label: string}) { const navigate = useNavigate(); return <div className="workspace-page space-y-4"><h1 className="text-2xl font-bold">{label}</h1><p>This capability is not available in the initial release.</p><button className="btn-secondary" onClick={()=>navigate('/app')}>Back to my workspace</button></div>; }
 export function DepartmentsPage() { return <FutureArea label="Organization departments" />; }
 export function DepartmentDetailPage() { return <DepartmentsPage />; }
 export function DepartmentFolderPage() { return <FutureArea label="Organization files" />; }

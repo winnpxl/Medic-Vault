@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronLeft, Search, LayoutDashboard, FileText } from 'lucide-react';
+import { CaretLeft as ChevronLeft, MagnifyingGlass as Search, SquaresFour as LayoutDashboard, FileText } from '@phosphor-icons/react';
 import { Patient } from '../../types';
 import { STATUS_COLORS } from '../../constants';
 

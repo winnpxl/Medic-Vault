@@ -1,4 +1,4 @@
-import { Bell, Search, ShieldCheck } from 'lucide-react';
+import { Bell, MagnifyingGlass as Search, ShieldCheck } from '@phosphor-icons/react';
 
 interface MobileHeaderProps {
   onNotificationsOpen: () => void;

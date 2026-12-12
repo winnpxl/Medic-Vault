@@ -1,5 +1,5 @@
 import { useState, useRef, ChangeEvent } from 'react';
-import { Plus, Upload, X, FileText } from 'lucide-react';
+import { Plus, Upload, X, FileText } from '@phosphor-icons/react';
 import { DEPARTMENTS } from '../../constants';
 
 interface FileUploadModalContentProps {

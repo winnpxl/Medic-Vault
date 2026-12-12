@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, Globe, MoreHorizontal, Share2, Trash2 } from 'lucide-react';
+import { Plus, GlobeHemisphereWest as Globe, DotsThree as MoreHorizontal, ShareNetwork as Share2, Trash as Trash2 } from '@phosphor-icons/react';
 
 export interface PublicFolder {
   id: string;

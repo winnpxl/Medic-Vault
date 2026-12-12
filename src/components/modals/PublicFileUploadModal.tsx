@@ -1,5 +1,5 @@
 import { useState, useRef, ChangeEvent } from 'react';
-import { Upload, X, FileText } from 'lucide-react';
+import { Upload, X, FileText } from '@phosphor-icons/react';
 
 interface PublicFileUploadModalProps {
   onClose?: () => void;

@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Eye, EyeOff, Mail, Lock, User } from 'lucide-react';
+import { ArrowLeft, Eye, EyeSlash as EyeOff, EnvelopeSimple as Mail, LockSimple as Lock, User } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/AuthContext';
 import { UserRole } from '../../types';
 
@@ -83,7 +83,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
   return (
     <div className="min-h-screen bg-navy-950 text-white flex">
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-navy-900 to-navy-950 p-12 flex-col justify-between">
-        <div className="hidden lg:flex lg:w-1/2 flex-col gap-16 justify-start">
+        <div className="hidden lg:flex w-full flex-col gap-16 justify-start">
           {onBack && (
             <button
               onClick={onBack}
@@ -116,7 +116,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-4 py-24 sm:p-8 relative">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-24 sm:px-6 sm:py-24 lg:p-8 relative">
         {onBack && (
           <button
             onClick={onBack}
@@ -130,7 +130,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-xl rounded-2xl border border-white/10 bg-navy-900/60 shadow-2xl shadow-black/40 backdrop-blur-xl px-5 py-6 sm:px-8 sm:py-8 space-y-7"
+          className="w-full max-w-xl rounded-2xl border border-white/10 bg-navy-900/60 shadow-2xl shadow-black/40 backdrop-blur-xl px-5 py-6 sm:px-8 sm:py-8 space-y-6"
         >
           <div className="text-center space-y-2.5">
             <h2 className="text-3xl font-semibold tracking-tight">

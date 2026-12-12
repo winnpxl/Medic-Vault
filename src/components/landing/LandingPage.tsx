@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Shield, Activity, Users, ArrowRight, Lock, CheckCircle, Smartphone, Globe, Eye, FileUser, BarChart, Box, FileText, Search, Video, UserCheck, Clock, Share2, Zap, RefreshCw, HardDrive, ShieldCheck } from 'lucide-react';
+import { Shield, Pulse as Activity, Users, ArrowRight, LockSimple as Lock, CheckCircle, DeviceMobile as Smartphone, GlobeHemisphereWest as Globe, Eye, IdentificationCard as FileUser, ChartBar as BarChart, Cube as Box, FileText, MagnifyingGlass as Search, VideoCamera as Video, UserCheck, Clock, ShareNetwork as Share2, Lightning as Zap, ArrowClockwise as RefreshCw, HardDrive, ShieldCheck } from '@phosphor-icons/react';
 
 interface LandingPageProps {
   onEnter: () => void;
@@ -26,7 +26,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
     <div className="min-h-screen bg-navy-950 text-white selection:bg-orange-primary/30">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-navy-950/80 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 flex items-center justify-center">
               <img src="/logo.png" alt="Medic Vault Logo" className="w-8 h-8 object-contain" />
@@ -61,7 +61,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 md:pt-48 pb-10 px-6 relative overflow-hidden">
+      <section className="pt-32 md:pt-48 pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         {/* Background Decorative Grid */}
         <div className="absolute inset-0 opacity-[0.1] pointer-events-none"
           style={{
@@ -156,7 +156,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* Powerful Features Section */}
-      <section id="how-it-works" className="scroll-mt-24 py-16 md:py-32 px-6 relative overflow-hidden">
+      <section id="how-it-works" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-20">
           {/* Section Header */}
           <motion.div
@@ -415,7 +415,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="scroll-mt-24 py-16 md:py-32 px-6">
+      <section id="features" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4 max-w-2xl mx-auto">
             <h2 className="text-3xl lg:text-5xl font-semibold tracking-tight">Built for Medical Excellence</h2>
@@ -475,7 +475,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* How it Works Section */}
-      <section id="workflow" className="scroll-mt-24 py-16 md:py-32 px-6 bg-white/[0.01]">
+      <section id="workflow" className="scroll-mt-24 py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-12">
@@ -649,7 +649,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
 
       {/* Trust Section / Logo Cloud */}
       <section className="py-24 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-sm font-medium opacity-50 text-grey-400 uppercase tracking-[0.2em] mb-12">Trusted by Clinical Leaders Worldwide</p>
           <div className="flex flex-wrap justify-between items-center gap-12 lg:gap-20 opacity-30 grayscale hover:grayscale-0 transition-all duration-700">
             <div className="text-2xl font-black italic tracking-tighter uppercase group cursor-default">

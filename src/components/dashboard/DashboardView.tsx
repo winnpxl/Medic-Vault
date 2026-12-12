@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Users,
-  Clock,
-  ExternalLink,
-  AlertTriangle,
-  Plus,
-  LayoutDashboard,
-} from 'lucide-react';
+import { Users, Clock, ArrowSquareOut as ExternalLink, Warning as AlertTriangle, Plus, SquaresFour as LayoutDashboard } from '@phosphor-icons/react';
 import { Patient, Stats } from '../../types';
 import { StatCard } from '../common/StatCard';
 import { PatientTable } from '../patients/PatientTable';

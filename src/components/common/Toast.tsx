@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle, AlertCircle, Info, X } from 'lucide-react';
+import { CheckCircle, WarningCircle as AlertCircle, Info, X } from '@phosphor-icons/react';
 
 export interface ToastProps {
   id: string;

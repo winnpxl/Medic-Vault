@@ -1,4 +1,4 @@
-import { Home, Users, Building2, FolderOpen, Menu } from 'lucide-react';
+import { House as Home, Users, Buildings as Building2, FolderOpen, List as Menu } from '@phosphor-icons/react';
 
 interface MobileNavProps {
   activeTab: string;

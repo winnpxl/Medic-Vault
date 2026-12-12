@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MoreHorizontal, Eye, Edit, CheckCircle, Archive, Trash2 } from 'lucide-react';
+import { DotsThree as MoreHorizontal, Eye, PencilSimple as Edit, CheckCircle, Archive, Trash as Trash2 } from '@phosphor-icons/react';
 import { Patient } from '../../types';
 
 interface PatientActionsDropdownProps {

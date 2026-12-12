@@ -1,14 +1,14 @@
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { Icon } from '@phosphor-icons/react';
 
 export interface EmptyStateAction {
   label: string;
   onClick: () => void;
-  icon?: LucideIcon;
+  icon?: Icon;
 }
 
 interface EmptyStateProps {
-  icon: LucideIcon;
+  icon: Icon;
   title: string;
   description?: ReactNode;
   primaryAction?: EmptyStateAction;
@@ -36,7 +36,7 @@ export function EmptyState({
         <div className="relative mb-5">
           <div aria-hidden className="absolute inset-0 rounded-full bg-orange-primary/20 blur-2xl" />
           <div className="relative w-14 h-14 rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-            <Icon className="w-6 h-6 text-orange-primary" strokeWidth={1.75} />
+            <Icon className="w-6 h-6 text-orange-primary" />
           </div>
         </div>
 

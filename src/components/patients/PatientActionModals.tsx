@@ -1,6 +1,6 @@
 import { useState, FormEvent } from 'react';
 import { Patient } from '../../types';
-import { AlertTriangle, Trash2, Archive } from 'lucide-react';
+import { Check, Warning as AlertTriangle, Trash as Trash2, Archive } from '@phosphor-icons/react';
 
 interface EditPatientModalProps {
   patient: Patient;
@@ -180,11 +180,11 @@ export function CheckStatusModal({ patient, onClose }: CheckStatusModalProps) {
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-400">Completed Forms</span>
-            <span className="text-sm font-semibold text-white">All signed ✓</span>
+            <span className="text-sm font-semibold text-white">All signed <Check size={14} className="inline" aria-hidden="true" /></span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-400">Insurance Verified</span>
-            <span className="text-sm font-semibold text-green-400">BCPR Gold - Verified ✓</span>
+            <span className="text-sm font-semibold text-green-400">BCPR Gold - Verified <Check size={14} className="inline" aria-hidden="true" /></span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-400">Allergies Flagged</span>
@@ -196,7 +196,7 @@ export function CheckStatusModal({ patient, onClose }: CheckStatusModalProps) {
           </div>
           <div className="flex items-center justify-between">
             <span className="text-sm text-gray-400">External Shares</span>
-            <span className="text-sm font-semibold text-green-400">None - Coming Soon ✓</span>
+            <span className="text-sm font-semibold text-green-400">None - Coming Soon <Check size={14} className="inline" aria-hidden="true" /></span>
           </div>
         </div>
       </div>
@@ -240,13 +240,13 @@ export function ArchivePatientModal({ patient, onClose, onConfirm }: ArchivePati
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center">
-              <span className="text-green-400 text-xs">✓</span>
+              <span className="text-green-400 text-xs"><Check size={14} className="inline" aria-hidden="true" /></span>
             </div>
             <span className="text-sm text-gray-300">Record created & admitted</span>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-5 h-5 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center">
-              <span className="text-green-400 text-xs">✓</span>
+              <span className="text-green-400 text-xs"><Check size={14} className="inline" aria-hidden="true" /></span>
             </div>
             <span className="text-sm text-gray-300">12 files added across 4 divisions</span>
           </div>

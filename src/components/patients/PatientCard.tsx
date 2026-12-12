@@ -1,4 +1,4 @@
-import { MoreVertical, FileText, Calendar } from 'lucide-react';
+import { DotsThreeVertical as MoreVertical, FileText, Calendar } from '@phosphor-icons/react';
 import { Patient } from '../../types';
 import { STATUS_COLORS } from '../../constants';
 import { PatientActionsDropdown } from './PatientActionsDropdown';

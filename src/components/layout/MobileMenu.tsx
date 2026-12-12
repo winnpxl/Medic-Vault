@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { X, LogOut, UserCircle, ShieldCheck, Plus, File, FolderTree, Activity, Settings } from 'lucide-react';
+import { X, SignOut as LogOut, UserCircle, ShieldCheck, Plus, File, TreeStructure as FolderTree, Pulse as Activity, GearSix as Settings } from '@phosphor-icons/react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useState, useEffect } from 'react';
 

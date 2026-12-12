@@ -1,28 +1,4 @@
-import { 
-  LayoutDashboard, 
-  FolderTree, 
-  Users, 
-  Share2, 
-  Activity, 
-  ShieldCheck, 
-  Settings, 
-  ChevronDown,
-  Plus,
-  Search,
-  Bell,
-  AlertTriangle,
-  MoreHorizontal,
-  Filter,
-  ArrowUpDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  Stethoscope,
-  HeartPulse,
-  Microscope,
-  Baby
-} from 'lucide-react';
+import { SquaresFour as LayoutDashboard, TreeStructure as FolderTree, Users, ShareNetwork as Share2, Pulse as Activity, ShieldCheck, GearSix as Settings, CaretDown as ChevronDown, Plus, MagnifyingGlass as Search, Bell, Warning as AlertTriangle, DotsThree as MoreHorizontal, Funnel as Filter, ArrowsDownUp as ArrowUpDown, CaretLeft as ChevronLeft, CaretRight as ChevronRight, CaretDoubleLeft as ChevronsLeft, CaretDoubleRight as ChevronsRight, Stethoscope, Heartbeat as HeartPulse, Microscope, Baby } from '@phosphor-icons/react';
 
 export const SIDEBAR_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, section: 'General' },

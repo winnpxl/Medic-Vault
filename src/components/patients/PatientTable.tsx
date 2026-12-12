@@ -1,18 +1,5 @@
 import { useState } from 'react';
-import {
-  ArrowUpDown,
-  ChevronDown,
-  ChevronsLeft,
-  ChevronsRight,
-  ChevronLeft,
-  ChevronRight,
-  ArrowUp,
-  ArrowDown,
-  Users,
-  SearchX,
-  UserPlus,
-  X,
-} from 'lucide-react';
+import { ArrowsDownUp as ArrowUpDown, CaretDown as ChevronDown, CaretDoubleLeft as ChevronsLeft, CaretDoubleRight as ChevronsRight, CaretLeft as ChevronLeft, CaretRight as ChevronRight, ArrowUp, ArrowDown, Users, MagnifyingGlassMinus as SearchX, UserPlus, X } from '@phosphor-icons/react';
 import { EmptyState } from '../common/EmptyState';
 import { Patient } from '../../types';
 import { STATUS_COLORS } from '../../constants';
