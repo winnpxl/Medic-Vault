@@ -36,11 +36,11 @@ export function LandingPage({ onEnter }: LandingPageProps) {
 
           {/* Centered Desktop Links */}
           <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
-            <a href="#" className="hover:text-white transition-colors">How it works</a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">How it works</a>
             <a href="#public-archives" className="hover:text-white transition-colors">Public Medical Folders</a>
-            <a href="#" className="hover:text-white transition-colors">Hierarchy</a>
-            <a href="#" className="hover:text-white transition-colors">About us</a>
-            <a href="#" className="hover:text-white transition-colors">Get Help</a>
+            <a href="#workflow" className="hover:text-white transition-colors">Workflow</a>
+            <a href="#features" className="hover:text-white transition-colors">Features</a>
+            <a href="#how-it-works" className="hover:text-white transition-colors">Explore</a>
           </div>
 
           <div className="flex items-center gap-4 sm:gap-6">
@@ -61,7 +61,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-48 pb-10 px-6 relative overflow-hidden">
+      <section className="pt-32 md:pt-48 pb-10 px-6 relative overflow-hidden">
         {/* Background Decorative Grid */}
         <div className="absolute inset-0 opacity-[0.1] pointer-events-none"
           style={{
@@ -156,7 +156,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* Powerful Features Section */}
-      <section className="py-32 px-6 relative overflow-hidden">
+      <section id="how-it-works" className="scroll-mt-24 py-16 md:py-32 px-6 relative overflow-hidden">
         <div className="max-w-7xl mx-auto space-y-20">
           {/* Section Header */}
           <motion.div
@@ -415,7 +415,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* Features Grid */}
-      <section className="py-32 px-6">
+      <section id="features" className="scroll-mt-24 py-16 md:py-32 px-6">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-4 max-w-2xl mx-auto">
             <h2 className="text-3xl lg:text-5xl font-semibold tracking-tight">Built for Medical Excellence</h2>
@@ -475,7 +475,7 @@ export function LandingPage({ onEnter }: LandingPageProps) {
       </section>
 
       {/* How it Works Section */}
-      <section className="py-32 px-6 bg-white/[0.01]">
+      <section id="workflow" className="scroll-mt-24 py-16 md:py-32 px-6 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <div className="space-y-12">

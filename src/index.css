@@ -158,3 +158,47 @@
     min-height: clamp(22rem, 55vh, 40rem);
   }
 }
+
+/* Shared interaction foundations for the clinical workspace. */
+@layer base {
+  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); }
+  button, a, input, select, textarea { touch-action: manipulation; }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-orange-secondary); outline-offset: 3px; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3 { text-wrap: balance; }
+  input, textarea, select { scroll-margin-block: 5rem; }
+}
+@layer components {
+  .app-shell { height: 100dvh; }
+  .app-shell main { min-width: 0; }
+  .glass-card { background-color: var(--color-navy-900); border-color: rgb(255 255 255 / 0.1); }
+  .input-field { min-height: 44px; border-color: rgb(255 255 255 / 0.14); }
+  .btn-primary, .btn-secondary { min-height: 44px; transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out); }
+  .sidebar-item-active { box-shadow: inset 3px 0 var(--color-orange-primary); }
+  table { font-variant-numeric: tabular-nums; }
+  @media (max-width: 767px) {
+    input, select, textarea { font-size: 16px; }
+    .app-shell main > div:last-child { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .workspace-page { width: 100%; max-width: 1600px; margin-inline: auto; min-width: 0; }
+  .workspace-page h2 { letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .workspace-page > :first-child { padding-bottom: 1.25rem; border-bottom: 1px solid rgb(255 255 255 / .08); }
+  .workspace-page table { min-width: 640px; }
+  .workspace-page .glass-card { box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+  .btn-primary:active, .btn-secondary:active { transform: scale(.98); }
+  button { -webkit-user-select: none; user-select: none; }
+  @media (pointer: coarse) { input, select, textarea { font-size: 16px; } }
+  @media (max-width: 767px) { .workspace-page { padding-bottom: 2rem; } }
+}
+
+.workspace-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(42rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; background: var(--color-navy-950); color: white; box-shadow: 0 24px 80px rgb(0 0 0 / .5); }
+.workspace-dialog[open] { display: flex; flex-direction: column; }
+.workspace-dialog::backdrop { background: rgb(0 0 0 / .7); }
+.workspace-drawer { inset: 0 0 0 auto; margin: 0; width: min(28rem, 100%); height: 100dvh; max-height: 100dvh; border-radius: 0; }

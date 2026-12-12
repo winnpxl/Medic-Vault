@@ -14,8 +14,9 @@ export function Header({ searchQuery, onSearchChange, onNotificationsOpen, onEme
       <div className="flex-1 max-w-2xl relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
         <input
-          type="text"
-          placeholder="search patients, files, departments, e.t.c"
+          aria-label="Search patients"
+          type="search"
+          placeholder="Search patients by name, ID, or department"
           className="input-field pl-10"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
@@ -23,6 +24,7 @@ export function Header({ searchQuery, onSearchChange, onNotificationsOpen, onEme
       </div>
       <div className="flex items-center gap-4">
         <button
+          aria-label="Open notifications"
           onClick={onNotificationsOpen}
           className="relative p-2 text-gray-400 hover:text-white transition-colors light-mode:text-gray-600 light-mode:hover:text-gray-900"
         >

@@ -84,10 +84,11 @@ export function SettingsView({ onShowToast }: SettingsViewProps) {
   };
 
   return (
-    <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    <div className="flex-1 min-w-0 flex flex-col lg:flex-row">
       {/* Mobile Header */}
       <div className="lg:hidden p-4 border-b border-white/5">
         <button
+          aria-expanded={isMobileSidebarOpen}
           onClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
           className="w-full flex items-center justify-between p-3 bg-navy-900 rounded-lg"
         >
@@ -154,7 +155,7 @@ export function SettingsView({ onShowToast }: SettingsViewProps) {
       </div>
 
       {/* Content Area */}
-      <div className="flex-1 overflow-y-auto p-4 lg:p-8">
+      <div className="flex-1 min-w-0 p-4 lg:p-8">
         {renderSectionContent()}
       </div>
     </div>
@@ -172,6 +173,11 @@ function ProfileSettings({ user, onShowToast }: any) {
   const handleProfilePictureChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (!['image/jpeg', 'image/png', 'image/gif'].includes(file.type) || file.size > 2 * 1024 * 1024) {
+        onShowToast('error', 'Choose a JPG, PNG, or GIF smaller than 2 MB.');
+        e.target.value = '';
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const result = reader.result as string;
@@ -186,7 +192,7 @@ function ProfileSettings({ user, onShowToast }: any) {
   };
 
   const handleSave = () => {
-    onShowToast('success', 'Profile updated successfully');
+    onShowToast('info', 'Profile saving is not connected yet; your account has not changed.');
   };
 
   return (
@@ -289,6 +295,7 @@ function NotificationSettings({ onShowToast }: any) {
               <p className="text-sm text-gray-400">Receive notifications via email</p>
             </div>
             <button
+              role="switch" aria-label="Email notifications" aria-checked={emailNotifications}
               onClick={() => setEmailNotifications(!emailNotifications)}
               className={`w-12 h-6 rounded-full relative transition-colors ${
                 emailNotifications ? 'bg-orange-primary' : 'bg-white/10'
@@ -308,6 +315,7 @@ function NotificationSettings({ onShowToast }: any) {
               <p className="text-sm text-gray-400">Receive push notifications in browser</p>
             </div>
             <button
+              role="switch" aria-label="Push notifications" aria-checked={pushNotifications}
               onClick={() => setPushNotifications(!pushNotifications)}
               className={`w-12 h-6 rounded-full relative transition-colors ${
                 pushNotifications ? 'bg-orange-primary' : 'bg-white/10'
@@ -327,6 +335,7 @@ function NotificationSettings({ onShowToast }: any) {
               <p className="text-sm text-gray-400">Notify when patient records are updated</p>
             </div>
             <button
+              role="switch" aria-label="Patient updates" aria-checked={patientUpdates}
               onClick={() => setPatientUpdates(!patientUpdates)}
               className={`w-12 h-6 rounded-full relative transition-colors ${
                 patientUpdates ? 'bg-orange-primary' : 'bg-white/10'
@@ -346,6 +355,7 @@ function NotificationSettings({ onShowToast }: any) {
               <p className="text-sm text-gray-400">Alert on unauthorized access attempts</p>
             </div>
             <button
+              role="switch" aria-label="Access alerts" aria-checked={accessAlerts}
               onClick={() => setAccessAlerts(!accessAlerts)}
               className={`w-12 h-6 rounded-full relative transition-colors ${
                 accessAlerts ? 'bg-orange-primary' : 'bg-white/10'
@@ -361,7 +371,7 @@ function NotificationSettings({ onShowToast }: any) {
         </div>
 
         <div className="pt-4 border-t border-white/5">
-          <button onClick={() => onShowToast('success', 'Notification settings saved')} className="btn-primary">
+          <button onClick={() => onShowToast('info', 'Notification preferences are a preview and have not been saved.')} className="btn-primary">
             Save Preferences
           </button>
         </div>
@@ -412,7 +422,7 @@ function SecuritySettings({ onShowToast }: any) {
         </div>
 
         <div className="pt-4 border-t border-white/5">
-          <button onClick={() => onShowToast('success', 'Password updated successfully')} className="btn-primary">
+          <button onClick={() => onShowToast('info', 'Password changes are not connected here. Use Forgot Password on the sign-in page.')} className="btn-primary">
             Update Password
           </button>
         </div>
@@ -425,7 +435,8 @@ function SecuritySettings({ onShowToast }: any) {
             <p className="text-sm text-gray-400 mt-1">Add an extra layer of security to your account</p>
           </div>
           <button
-            onClick={() => setTwoFactorEnabled(!twoFactorEnabled)}
+            role="switch" aria-label="Two-factor authentication" aria-checked={false}
+            onClick={() => onShowToast('info', 'Two-factor setup is not available here. Your account security has not changed.')}
             className={`w-12 h-6 rounded-full relative transition-colors ${
               twoFactorEnabled ? 'bg-orange-primary' : 'bg-white/10'
             }`}
@@ -496,7 +507,7 @@ function PrivacySettings({ onShowToast }: any) {
         </div>
 
         <div className="pt-4 border-t border-white/5">
-          <button onClick={() => onShowToast('success', 'Privacy settings saved')} className="btn-primary">
+          <button onClick={() => onShowToast('info', 'Privacy preferences are a preview and have not been saved.')} className="btn-primary">
             Save Settings
           </button>
         </div>
@@ -520,7 +531,7 @@ function DataSettings({ onShowToast }: any) {
             <p className="font-medium">Export Your Data</p>
             <p className="text-sm text-gray-400">Download a copy of your data</p>
           </div>
-          <button onClick={() => onShowToast('info', 'Data export started')} className="btn-secondary">
+          <button onClick={() => onShowToast('info', 'Data export is not available yet.')} className="btn-secondary">
             Export
           </button>
         </div>
@@ -530,7 +541,7 @@ function DataSettings({ onShowToast }: any) {
             <p className="font-medium">Clear Cache</p>
             <p className="text-sm text-gray-400">Clear locally stored cache data</p>
           </div>
-          <button onClick={() => onShowToast('success', 'Cache cleared')} className="btn-secondary">
+          <button onClick={() => onShowToast('info', 'Cache clearing is not connected yet; local records have been preserved.')} className="btn-secondary">
             Clear
           </button>
         </div>

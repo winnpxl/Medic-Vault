@@ -250,7 +250,7 @@ export function ActivityAuditView() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div>
@@ -365,7 +365,7 @@ export function ActivityAuditView() {
         {/* View Toggle */}
         <div className="hidden lg:flex items-center gap-1 bg-navy-900 border border-white/5 rounded-lg p-1">
           <button
-            onClick={() => setViewMode('grid')}
+            aria-label="Grid view" aria-pressed={viewMode === 'grid'} onClick={() => setViewMode('grid')}
             className={`p-2 rounded transition-colors ${
               viewMode === 'grid'
                 ? 'bg-orange-primary text-white'
@@ -375,7 +375,7 @@ export function ActivityAuditView() {
             <Grid3x3 className="w-4 h-4" />
           </button>
           <button
-            onClick={() => setViewMode('list')}
+            aria-label="List view" aria-pressed={viewMode === 'list'} onClick={() => setViewMode('list')}
             className={`p-2 rounded transition-colors ${
               viewMode === 'list'
                 ? 'bg-orange-primary text-white'
@@ -492,7 +492,7 @@ export function ActivityAuditView() {
 
       {/* List View */}
       {viewMode === 'list' && (
-        <div className="glass-card overflow-hidden">
+        <div className="glass-card overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/5 text-gray-500">

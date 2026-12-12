@@ -40,6 +40,7 @@ export function AppLayout() {
   const selectedDept = deptMatch?.params.deptName ? decodeURIComponent(deptMatch.params.deptName) : null;
   const patientCache = usePatientCacheEditor();
 
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -96,7 +97,7 @@ export function AppLayout() {
 
   return (
     <AppShellContext.Provider value={shell}>
-      <div className="flex h-screen bg-navy-950 text-white overflow-hidden">
+      <div className="app-shell flex h-screen bg-navy-950 text-white overflow-hidden">
         {/* Desktop Sidebar */}
         <div className="hidden lg:block">
           <Sidebar
@@ -108,12 +109,18 @@ export function AppLayout() {
           />
         </div>
 
-        <main className="flex-1 flex flex-col overflow-hidden">
+        <main className="flex-1 min-w-0 flex flex-col overflow-hidden">
           <MobileHeader
             onNotificationsOpen={() => setIsNotificationsOpen(true)}
-            onSearchOpen={() => setSearchQuery('')}
+            onSearchOpen={() => setIsMobileSearchOpen((open) => !open)}
           />
 
+          {isMobileSearchOpen && (
+            <div className="lg:hidden p-4 border-b border-white/10">
+              <label htmlFor="mobile-search" className="block text-sm mb-2 text-gray-400">Search patients</label>
+              <input id="mobile-search" autoFocus type="search" className="input-field" placeholder="Name, ID, or department" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} />
+            </div>
+          )}
           <div className="hidden lg:block">
             <Header
               searchQuery={searchQuery}

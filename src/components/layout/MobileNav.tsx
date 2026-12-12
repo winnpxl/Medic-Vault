@@ -10,7 +10,7 @@ export function MobileNav({ activeTab, onTabChange, onMenuOpen }: MobileNavProps
   const navItems = [
     { id: 'dashboard', label: 'Home', icon: Home },
     { id: 'patients', label: 'Patients', icon: Users },
-    { id: 'departments', label: 'Depts', icon: Building2 },
+    { id: 'departments', label: 'Departments', icon: Building2 },
     { id: 'folders', label: 'Folders', icon: FolderOpen },
   ];
 
@@ -20,8 +20,9 @@ export function MobileNav({ activeTab, onTabChange, onMenuOpen }: MobileNavProps
         {navItems.map((item) => (
           <button
             key={item.id}
+            aria-current={activeTab === item.id ? 'page' : undefined}
             onClick={() => onTabChange(item.id)}
-            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-lg transition-colors ${
+            className={`flex flex-col items-center gap-1 px-1 py-2 min-w-0 flex-1 rounded-lg transition-colors ${
               activeTab === item.id
                 ? 'text-orange-primary bg-orange-primary/10'
                 : 'text-gray-400 hover:text-white'
@@ -33,7 +34,7 @@ export function MobileNav({ activeTab, onTabChange, onMenuOpen }: MobileNavProps
         ))}
         <button
           onClick={onMenuOpen}
-          className="flex flex-col items-center gap-1 px-4 py-2 rounded-lg text-gray-400 hover:text-white transition-colors"
+          className="flex flex-col items-center gap-1 px-1 py-2 min-w-0 flex-1 rounded-lg text-gray-400 hover:text-white transition-colors"
         >
           <Menu className="w-5 h-5" />
           <span className="text-[10px] font-medium">Menu</span>

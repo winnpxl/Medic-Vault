@@ -91,11 +91,11 @@ export function PublicFolderDetailView({
   );
 
   const handleDownload = (fileName: string) => {
-    onShowToast('success', `Downloading ${fileName}...`);
+    onShowToast('info', `Download is not connected for ${fileName}`);
   };
 
   const handleShare = (fileName: string) => {
-    onShowToast('info', `Share link copied for ${fileName}`);
+    onShowToast('info', `Sharing is not connected for ${fileName}`);
   };
 
   const handleDelete = (fileId: string, fileName: string) => {
@@ -106,7 +106,7 @@ export function PublicFolderDetailView({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       <div className="space-y-2">
         <button
           onClick={onBack}
@@ -114,10 +114,10 @@ export function PublicFolderDetailView({
         >
           <ChevronLeft className="w-4 h-4" /> Public Medical Folders
         </button>
-        <div className="flex items-start justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-3xl font-bold">{folder.name}</h2>
-            <div className="flex items-center gap-4 mt-2 text-sm text-gray-400">
+            <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-gray-400">
               <span className="flex items-center gap-1">
                 <FileText className="w-4 h-4" />
                 {filteredFiles.length} files
@@ -154,7 +154,7 @@ export function PublicFolderDetailView({
         </div>
       </div>
 
-      <div className="glass-card overflow-hidden">
+      <div className="glass-card overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-white/5 text-gray-500">
@@ -247,6 +247,7 @@ export function PublicFolderDetailView({
 
       {/* FAB for mobile only */}
       <button
+        aria-label="Upload file"
         onClick={onUploadFile}
         className="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-orange-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-orange-primary/90 transition-colors z-[60]"
       >

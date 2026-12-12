@@ -10,17 +10,17 @@ interface PatientProfileProps {
 
 export function PatientProfile({ patient, onBack }: PatientProfileProps) {
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       <div className="space-y-4">
         <button
           onClick={onBack}
           className="flex items-center gap-1 text-gray-500 hover:text-white text-sm transition-colors"
         >
-          <ChevronLeft className="w-4 h-4" /> {patient.department}
+          <ChevronLeft className="w-4 h-4" /> Back to patients
         </button>
 
         <div className="flex flex-col md:flex-row gap-8 items-start">
-          <div className="w-48 h-48 rounded-2xl overflow-hidden shrink-0 border border-white/10 shadow-xl">
+          <div className="w-24 h-24 md:w-32 md:h-32 rounded-2xl overflow-hidden shrink-0 border border-white/10 shadow-xl">
             <img
               src={`https://picsum.photos/seed/${patient.id}/400/400`}
               alt={patient.name}
@@ -63,7 +63,7 @@ export function PatientProfile({ patient, onBack }: PatientProfileProps) {
               <p className="text-lg font-bold text-white">{patient.age}</p>
               <div className="pt-4 space-y-1">
                 <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">
-                  Date Registered
+                  Last updated
                 </p>
                 <p className="text-sm font-semibold">{patient.lastUpdated}</p>
               </div>
@@ -72,62 +72,10 @@ export function PatientProfile({ patient, onBack }: PatientProfileProps) {
         </div>
       </div>
 
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex-1 max-w-sm relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
-            <input
-              type="text"
-              placeholder="search files"
-              className="w-full bg-navy-900 border border-white/5 rounded-lg py-2 pl-10 pr-4 text-sm focus:outline-none"
-            />
-          </div>
-          <button className="flex items-center gap-2 px-3 py-2 bg-navy-900 border border-white/5 rounded-lg text-sm text-gray-400 hover:text-white transition-colors">
-            <LayoutDashboard className="w-4 h-4" /> View
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {[
-            { name: 'cardioscan_new.png', type: 'PNG', size: '658kb' },
-            { name: 'diagnosis.jpeg', type: 'JPEG', size: '658kb' },
-            { name: 'cardioscan_new.xry', type: 'XRAY', size: '658kb' },
-            { name: 'permission.txt', type: 'TEXT', size: '658kb' },
-            { name: 'background.pdf', type: 'PDF', size: '658kb' },
-          ].map((file, i) => (
-            <div
-              key={i}
-              className="glass-card p-3 hover:bg-white/5 transition-colors cursor-pointer group"
-            >
-              <div className="aspect-square bg-white/5 rounded-lg flex flex-col items-center justify-center mb-4 relative overflow-hidden">
-                <div className="text-[10px] font-bold text-gray-500 mb-1">{file.type}</div>
-                <FileText className="w-10 h-10 text-gray-400" />
-              </div>
-              <h4 className="text-xs font-bold truncate mb-2">{file.name}</h4>
-              <div className="flex items-center justify-between">
-                <div className="space-y-1">
-                  <p className="text-[10px] text-gray-500">File Size</p>
-                  <p className="text-[10px] font-bold">{file.size}</p>
-                </div>
-                <div className="flex -space-x-2">
-                  {[1, 2, 3].map((j) => (
-                    <div
-                      key={j}
-                      className="w-5 h-5 rounded-full border border-navy-950 overflow-hidden"
-                    >
-                      <img
-                        src={`https://picsum.photos/seed/${j + i}/20/20`}
-                        alt="user"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <section className="glass-card p-6">
+        <h3 className="text-lg font-semibold">Medical files</h3>
+        <p className="mt-2 text-sm text-gray-400">File browsing for this patient is not connected yet. No verified files are available to display.</p>
+      </section>
     </div>
   );
 }

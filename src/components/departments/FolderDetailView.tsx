@@ -115,7 +115,7 @@ export function FolderDetailView({ folderName, departmentName, onBack }: FolderD
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       <div className="space-y-2">
         <button
           onClick={onBack}
@@ -124,7 +124,7 @@ export function FolderDetailView({ folderName, departmentName, onBack }: FolderD
           <ChevronLeft className="w-4 h-4" /> {departmentName}
         </button>
         <h2 className="text-3xl font-bold">{folderName}</h2>
-        <p className="text-gray-500 text-sm">{filteredFiles.length} files</p>
+        <p className="text-gray-500 text-sm">{filteredFiles.length} example files · Preview data, not connected medical records</p>
       </div>
 
       <div className="flex items-center justify-between">
@@ -146,7 +146,7 @@ export function FolderDetailView({ folderName, departmentName, onBack }: FolderD
       </div>
 
       {/* List View */}
-      <div className="glass-card overflow-hidden">
+      <div className="glass-card overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/5 text-gray-500 light-mode:border-gray-200">

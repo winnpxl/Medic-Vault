@@ -58,7 +58,7 @@ export function DepartmentDetailView({
   const dept = DEPARTMENTS.find((d) => d.name === departmentName);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       <div className="space-y-2">
         <button
           onClick={onBack}
@@ -86,12 +86,13 @@ export function DepartmentDetailView({
       </div>
 
       <div className="space-y-6">
-        <div className="flex items-center gap-6 border-b border-white/5">
+        <div className="flex items-center gap-6 overflow-x-auto border-b border-white/5">
           {['Patients', 'Medical Categories', 'Recent Activity', 'Files'].map((tab) => (
             <button
+              aria-pressed={deptTab === tab}
               key={tab}
               onClick={() => onDeptTabChange(tab)}
-              className={`pb-4 text-sm font-medium transition-colors relative ${
+              className={`shrink-0 pb-4 text-sm font-medium transition-colors relative ${
                 deptTab === tab ? 'text-white' : 'text-gray-500 hover:text-gray-300'
               }`}
             >

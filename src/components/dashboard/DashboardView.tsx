@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Users,
   Clock,
@@ -49,7 +49,9 @@ export function DashboardView({
   const itemsPerPage = 10;
   
   // Calculate pagination
-  const totalPages = Math.ceil(patients.length / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(patients.length / itemsPerPage));
+  useEffect(() => setCurrentPage(1), [searchQuery, statusFilter]);
+  useEffect(() => setCurrentPage(page => Math.min(page, totalPages)), [totalPages]);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedPatients = patients.slice(startIndex, endIndex);
@@ -58,37 +60,37 @@ export function DashboardView({
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));
   };
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl lg:text-2xl font-bold">Dashboard</h2>
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div><h2 className="text-xl lg:text-2xl font-bold">Dashboard</h2><p className="mt-2 text-sm text-gray-400">Review patient access and the records that need your attention.</p></div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
         <StatCard
           title="Recently Accessed Patients"
           value={stats?.recentlyAccessed || 0}
-          subValue="+12 in the last hour"
+          subValue="Recent record activity"
           icon={Users}
           iconColor="text-blue-500"
         />
         <StatCard
           title="Pending File Reviews"
           value={stats?.pendingReviews || 0}
-          subValue="3 require urgent attention"
+          subValue="Awaiting review"
           icon={Clock}
           iconColor="text-orange-500"
         />
         <StatCard
           title="External Shares Active"
           value={stats?.externalShares || 0}
-          subValue="All compliant"
+          subValue="External access"
           icon={ExternalLink}
           iconColor="text-green-500"
         />
         <StatCard
           title="Access Alerts"
           value={stats?.accessAlerts || 0}
-          subValue="1 unauthorized attempt blocked"
+          subValue="Review access activity"
           icon={AlertTriangle}
           iconColor="text-red-500"
         />
@@ -97,10 +99,10 @@ export function DashboardView({
       <section className="space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <h3 className="text-base lg:text-lg font-semibold">Patient Access</h3>
-          <div className="flex items-center gap-2">
-            <div className="relative flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-0">
               <input
-                type="text"
+                aria-label="Filter patients" type="search"
                 placeholder="Filter patients..."
                 className="input-field h-[38px] px-3"
                 value={searchQuery}
@@ -112,7 +114,7 @@ export function DashboardView({
                 onClick={() => setIsStatusOpen(!isStatusOpen)}
                 className="flex items-center gap-2 px-3 bg-navy-900 border border-white/5 rounded-lg text-sm text-gray-400 hover:text-white transition-colors whitespace-nowrap h-[38px]"
               >
-                <Plus className="w-4 h-4" /> Status
+                <Plus className="w-4 h-4" /> {statusFilter || 'All statuses'}
               </button>
               {isStatusOpen && (
                 <>

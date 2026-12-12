@@ -17,7 +17,7 @@ export function MobileMenu({ isOpen, onClose, onModalOpen, onNavigate }: MobileM
   );
 
   // Listen for profile picture changes
-  useState(() => {
+  useEffect(() => {
     const handleStorageChange = () => {
       setProfilePicture(localStorage.getItem('profilePicture'));
     };
@@ -27,7 +27,7 @@ export function MobileMenu({ isOpen, onClose, onModalOpen, onNavigate }: MobileM
       window.removeEventListener('storage', handleStorageChange);
       window.removeEventListener('profilePictureChanged', handleStorageChange);
     };
-  });
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -71,6 +71,7 @@ export function MobileMenu({ isOpen, onClose, onModalOpen, onNavigate }: MobileM
               </div>
             </div>
             <button
+              aria-label="Close menu"
               onClick={onClose}
               className="p-2 hover:bg-white/5 rounded-lg transition-colors"
             >
@@ -122,13 +123,13 @@ export function MobileMenu({ isOpen, onClose, onModalOpen, onNavigate }: MobileM
             </button>
             <button
               onClick={() => {
-                onModalOpen('user');
+                onModalOpen('add-patient');
                 onClose();
               }}
               className="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors text-left"
             >
               <Plus className="w-5 h-5 text-gray-400" />
-              <span className="text-sm">Add User</span>
+              <span className="text-sm">Add patient</span>
             </button>
           </div>
 

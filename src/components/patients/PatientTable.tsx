@@ -127,14 +127,14 @@ export function PatientTable({
             <span>Page {currentPage} of {totalPages}</span>
             <div className="flex items-center gap-1">
               <button 
-                onClick={() => onPageChange(currentPage - 1)}
+                aria-label="Previous page" onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
                 className="p-2 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button 
-                onClick={() => onPageChange(currentPage + 1)}
+                aria-label="Next page" onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
                 className="p-2 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
@@ -146,7 +146,7 @@ export function PatientTable({
       </div>
 
       {/* Desktop Table View */}
-      <div className="hidden lg:block glass-card overflow-hidden">
+      <div className="hidden lg:block glass-card overflow-x-auto">
         {sortedPatients.length > 0 ? (
           <table className="w-full text-left text-sm">
             <thead>
@@ -154,23 +154,23 @@ export function PatientTable({
                 <th className="px-6 py-4 font-medium">Name</th>
                 <th className="px-6 py-4 font-medium">Patient ID</th>
                 <th className="px-6 py-4 font-medium">
-                  <div 
-                    className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors"
+                  <button type="button"
+                    className="flex items-center gap-1 hover:text-white transition-colors"
                     onClick={() => handleSort('age')}
                   >
                     Age <SortIcon field="age" />
-                  </div>
+                  </button>
                 </th>
                 <th className="px-6 py-4 font-medium">Status</th>
                 <th className="px-6 py-4 font-medium">Files</th>
                 <th className="px-6 py-4 font-medium">Department</th>
                 <th className="px-6 py-4 font-medium">
-                  <div 
-                    className="flex items-center gap-1 cursor-pointer hover:text-white transition-colors"
+                  <button type="button"
+                    className="flex items-center gap-1 hover:text-white transition-colors"
                     onClick={() => handleSort('lastUpdated')}
                   >
                     Last Updated <SortIcon field="lastUpdated" />
-                  </div>
+                  </button>
                 </th>
                 <th className="px-6 py-4 font-medium text-right">Actions</th>
               </tr>
@@ -182,7 +182,7 @@ export function PatientTable({
                   className="hover:bg-white/5 transition-colors group cursor-pointer"
                   onClick={() => onPatientSelect(patient)}
                 >
-                  <td className="px-6 py-4 font-medium">{patient.name}</td>
+                  <td className="px-6 py-4 font-medium"><button type="button" className="text-left hover:underline underline-offset-4" onClick={(event) => { event.stopPropagation(); onPatientSelect(patient); }}>{patient.name}</button></td>
                   <td className="px-6 py-4 text-gray-400 font-mono">{patient.id}</td>
                   <td className="px-6 py-4">{patient.age}</td>
                   <td className="px-6 py-4">
@@ -226,28 +226,28 @@ export function PatientTable({
                 <span>Page {currentPage} of {totalPages}</span>
                 <div className="flex items-center gap-1">
                   <button 
-                    onClick={() => onPageChange(1)}
+                    aria-label="First page" onClick={() => onPageChange(1)}
                     disabled={currentPage === 1}
                     className="p-1 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronsLeft className="w-4 h-4" />
                   </button>
                   <button 
-                    onClick={() => onPageChange(currentPage - 1)}
+                    aria-label="Previous page" onClick={() => onPageChange(currentPage - 1)}
                     disabled={currentPage === 1}
                     className="p-1 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <button 
-                    onClick={() => onPageChange(currentPage + 1)}
+                    aria-label="Next page" onClick={() => onPageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
                     className="p-1 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
                   <button 
-                    onClick={() => onPageChange(totalPages)}
+                    aria-label="Last page" onClick={() => onPageChange(totalPages)}
                     disabled={currentPage === totalPages}
                     className="p-1 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
@@ -256,31 +256,8 @@ export function PatientTable({
                 </div>
               </>
             )}
-            {(!onPageChange || totalPages <= 1) && (
-              <>
-                <div className="flex items-center gap-2">
-                  <span>Rows per page</span>
-                  <div className="flex items-center gap-1 bg-navy-900 border border-white/5 rounded px-2 py-1 cursor-pointer">
-                    10 <ChevronDown className="w-3 h-3" />
-                  </div>
-                </div>
-                <span>Page 1 of 1</span>
-                <div className="flex items-center gap-1">
-                  <button className="p-1 hover:text-white disabled:opacity-30">
-                    <ChevronsLeft className="w-4 h-4" />
-                  </button>
-                  <button className="p-1 hover:text-white disabled:opacity-30">
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button className="p-1 hover:text-white disabled:opacity-30">
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button className="p-1 hover:text-white disabled:opacity-30">
-                    <ChevronsRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </>
-            )}
+            {(!onPageChange || totalPages <= 1) && <span>Page 1 of 1</span>}
+
           </div>
         </div>
       </div>

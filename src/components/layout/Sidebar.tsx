@@ -78,7 +78,7 @@ export function Sidebar({
           >
             <div className="flex items-center gap-3">
               <Plus className="w-4 h-4" />
-              <span className="font-medium">Upload new</span>
+              <span className="font-medium">Create new</span>
             </div>
             <ChevronDown
               className={`w-4 h-4 text-gray-500 group-hover:text-white transition-transform ${isUploadOpen ? 'rotate-180' : ''
@@ -97,7 +97,7 @@ export function Sidebar({
                 {[
                   { label: 'Add new file', icon: File, action: () => onModalOpen('file') },
                   { label: 'Add a new folder', icon: FolderTree, action: () => onModalOpen('folder') },
-                  { label: 'Create patient data', icon: UserCircle, action: () => onModalOpen('user') },
+                  { label: 'Add patient', icon: UserCircle, action: () => onModalOpen('add-patient') },
                 ].map((item, i) => (
                   <button
                     key={i}
@@ -126,6 +126,7 @@ export function Sidebar({
             {SIDEBAR_ITEMS.filter((item) => item.section === 'General').map((item) => (
               <button
                 key={item.id}
+                aria-current={activeTab === item.id ? 'page' : undefined}
                 onClick={() => onTabChange(item.id)}
                 className={
                   activeTab === item.id && !selectedDept
@@ -149,6 +150,7 @@ export function Sidebar({
             {SIDEBAR_ITEMS.filter((item) => item.section === 'Management').map((item) => (
               <button
                 key={item.id}
+                aria-current={activeTab === item.id ? 'page' : undefined}
                 onClick={() => onTabChange(item.id)}
                 className={
                   activeTab === item.id && !selectedDept

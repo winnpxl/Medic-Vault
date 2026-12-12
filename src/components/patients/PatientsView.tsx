@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Plus, UserPlus } from 'lucide-react';
 import { Patient } from '../../types';
 import { PatientTable } from './PatientTable';
@@ -45,7 +45,9 @@ export function PatientsView({
   });
 
   // Calculate pagination
-  const totalPages = Math.ceil(filteredPatients.length / itemsPerPage);
+  const totalPages = Math.max(1, Math.ceil(filteredPatients.length / itemsPerPage));
+  useEffect(() => { setCurrentPage(1); }, [searchQuery, statusFilter, departmentFilter]);
+  useEffect(() => { setCurrentPage((page) => Math.min(page, totalPages)); }, [totalPages]);
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
   const paginatedPatients = filteredPatients.slice(startIndex, endIndex);
@@ -55,9 +57,9 @@ export function PatientsView({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <h2 className="text-xl lg:text-2xl font-bold">Patients Registry</h2>
+        <div><h2 className="text-xl lg:text-2xl font-bold">Patients Registry</h2><p className="mt-2 text-sm text-gray-400">Find a patient, review their record, or register someone new.</p></div>
         <button 
           className="hidden lg:flex btn-primary items-center gap-2 justify-center lg:justify-start"
           onClick={onAddPatient}
@@ -68,6 +70,7 @@ export function PatientsView({
 
       {/* Mobile FAB */}
       <button
+        aria-label="Add patient"
         onClick={onAddPatient}
         className="lg:hidden fixed bottom-20 right-4 z-[60] w-14 h-14 bg-orange-primary rounded-full shadow-lg flex items-center justify-center hover:bg-orange-600 transition-colors"
       >
@@ -78,7 +81,8 @@ export function PatientsView({
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2">
           <div className="relative flex-1">
             <input
-              type="text"
+              aria-label="Filter patients"
+              type="search"
               placeholder="Filter patients..."
               className="input-field h-[38px] px-3"
               value={searchQuery}
@@ -95,7 +99,7 @@ export function PatientsView({
                 }}
                 className="flex items-center gap-2 px-3 bg-navy-900 border border-white/5 rounded-lg text-sm text-gray-400 hover:text-white transition-colors whitespace-nowrap h-[38px]"
               >
-                <Plus className="w-4 h-4" /> Status
+                <Plus className="w-4 h-4" /> {statusFilter || 'All statuses'}
               </button>
               {isStatusOpen && (
                 <>
@@ -135,7 +139,7 @@ export function PatientsView({
                 }}
                 className="flex items-center gap-2 px-3 bg-navy-900 border border-white/5 rounded-lg text-sm text-gray-400 hover:text-white transition-colors whitespace-nowrap h-[38px]"
               >
-                <Plus className="w-4 h-4" /> Department
+                <Plus className="w-4 h-4" /> {departmentFilter || 'All departments'}
               </button>
               {isDepartmentOpen && (
                 <>
@@ -144,7 +148,7 @@ export function PatientsView({
                     onClick={() => setIsDepartmentOpen(false)}
                   />
                   <div className="absolute top-full left-0 mt-2 w-48 bg-navy-900 border border-white/5 rounded-lg shadow-xl z-50 p-2">
-                    {['Cardiology', 'Neurology', 'Pediatrics', 'Orthopedics', 'Emergency'].map((dept) => (
+                    {Array.from(new Set(patients.map((patient) => patient.department))).sort().map((dept) => (
                       <button
                         key={dept}
                         onClick={() => {

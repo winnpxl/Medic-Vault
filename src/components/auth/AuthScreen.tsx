@@ -116,7 +116,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8 relative">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-24 sm:p-8 relative">
         {onBack && (
           <button
             onClick={onBack}
@@ -134,14 +134,14 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
         >
           <div className="text-center space-y-2.5">
             <h2 className="text-3xl font-semibold tracking-tight">
-              {showForgotPassword ? 'Reset Password' : isLogin ? 'Welcome Back' : 'Register or login'}
+              {showForgotPassword ? 'Reset Password' : isLogin ? 'Welcome Back' : 'Create your account'}
             </h2>
             <p className="text-gray-300/80 text-sm leading-relaxed max-w-md mx-auto">
               {showForgotPassword
                 ? 'Enter your email to receive a password reset link'
                 : isLogin
                   ? 'Sign in to access your dashboard'
-                  : 'To keep things easy, just log in with your work email or hit that button to continue!'}
+                  : 'Use your work email to create your Medic Vault account.'}
             </p>
           </div>
 
@@ -212,7 +212,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                   <input
                     type="text"
                     className="w-full bg-navy-900/60 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white/95 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-primary/35 focus:border-orange-primary/45 transition-all"
-                    placeholder="Seearr Pseveun"
+                    placeholder="Your full name" autoComplete="name" aria-label="Full name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     required={!isLogin}
@@ -226,7 +226,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
                 <input
-                  type="email"
+                  type="email" autoComplete="email" aria-label="Email address"
                   className="w-full bg-navy-900/60 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white/95 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-primary/35 focus:border-orange-primary/45 transition-all"
                   placeholder="you@example.com"
                   value={email}
@@ -242,7 +242,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                 <div className="relative">
                   <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
                   <input
-                    type={showPassword ? 'text' : 'password'}
+                    aria-label="Password" autoComplete={isLogin ? 'current-password' : 'new-password'} type={showPassword ? 'text' : 'password'}
                     className="w-full bg-navy-900/60 border border-white/10 rounded-xl py-3 pl-11 pr-11 text-sm text-white/95 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-primary/35 focus:border-orange-primary/45 transition-all"
                     placeholder="........"
                     value={password}
@@ -251,6 +251,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                   />
                   <button
                     type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition-colors p-1"
                   >
@@ -282,8 +283,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                   className="mt-1 w-4 h-4 rounded border-white/20 bg-navy-900 text-orange-primary focus:ring-orange-primary"
                 />
                 <label htmlFor="updates" className="text-sm text-gray-300/90 leading-relaxed">
-                  Receive feature updates and hiring tips. Get occasional insights, new feature releases,
-                  and expert hiring tips in your inbox.
+                  Receive occasional Medic Vault product updates.
                 </label>
               </div>
             )}

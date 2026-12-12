@@ -9,9 +9,9 @@ interface DepartmentsViewProps {
 
 export function DepartmentsView({ onDepartmentSelect, onModalOpen }: DepartmentsViewProps) {
   return (
-    <div className="flex-1 overflow-y-auto p-4 lg:p-8 space-y-6 lg:space-y-8">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">Departments</h2>
+    <div className="workspace-page flex-1 p-4 lg:p-8 space-y-6 lg:space-y-8">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div><h2 className="text-2xl font-bold">Departments</h2><p className="mt-2 text-sm text-gray-400">Browse clinical teams and open their patients and medical records.</p></div>
         <button
           onClick={() => onModalOpen('department')}
           className="hidden md:flex bg-orange-primary text-white px-4 py-2 rounded-lg text-sm font-medium items-center gap-2 hover:bg-orange-primary/90 transition-colors"
@@ -20,12 +20,13 @@ export function DepartmentsView({ onDepartmentSelect, onModalOpen }: Departments
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
         {DEPARTMENTS.map((dept) => (
-          <div
+          <button
+            type="button"
             key={dept.id}
             onClick={() => onDepartmentSelect(dept.name)}
-            className="glass-card p-5 group hover:border-orange-primary/30 transition-all cursor-pointer"
+            className="glass-card text-left p-5 group hover:border-orange-primary/30 transition-all cursor-pointer"
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center group-hover:bg-orange-primary/10 transition-colors">
@@ -50,12 +51,13 @@ export function DepartmentsView({ onDepartmentSelect, onModalOpen }: Departments
                 <span className="font-medium">{dept.lastUpdate}</span>
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
 
       {/* FAB for mobile only */}
       <button
+        aria-label="Create department"
         onClick={() => onModalOpen('department')}
         className="md:hidden fixed bottom-20 right-6 w-14 h-14 bg-orange-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-orange-primary/90 transition-colors z-[60]"
       >
