@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState, useRef, ChangeEvent } from 'react';
 import { Plus, Upload, X, FileText } from '@phosphor-icons/react';
 import { DEPARTMENTS } from '../../constants';
@@ -134,7 +135,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
         <div className="space-y-3">
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Department</label>
-            <select
+            <DropdownField
               className="input-field w-full"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
@@ -144,7 +145,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
                   {dept.name}
                 </option>
               ))}
-            </select>
+            </DropdownField>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -170,7 +171,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Category</label>
-            <select
+            <DropdownField
               className="input-field w-full"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -180,7 +181,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
               <option>Prescription</option>
               <option>Consultation</option>
               <option>Surgery</option>
-            </select>
+            </DropdownField>
           </div>
         </div>
       </section>
@@ -260,7 +261,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Medical Category</label>
-            <select
+            <DropdownField
               className="input-field appearance-none"
               value={medicalCategory}
               onChange={(e) => setMedicalCategory(e.target.value)}
@@ -273,7 +274,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
               <option>Discharge Summary</option>
               <option>Insurance</option>
               <option>Administrative</option>
-            </select>
+            </DropdownField>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
@@ -287,7 +288,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
             </div>
             <div className="space-y-1.5">
               <label className="text-xs text-gray-500 font-medium">Priority Level</label>
-              <select
+              <DropdownField
                 className="input-field"
                 value={priorityLevel}
                 onChange={(e) => setPriorityLevel(e.target.value)}
@@ -295,7 +296,7 @@ export function FileUploadModalContent({ onClose, onUpload }: FileUploadModalCon
                 <option>Normal</option>
                 <option>Urgent</option>
                 <option>Critical</option>
-              </select>
+              </DropdownField>
             </div>
           </div>
           <div className="space-y-1.5">

@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState, FormEvent } from 'react';
 import { Patient } from '../../types';
 import { Check, Warning as AlertTriangle, Trash as Trash2, Archive } from '@phosphor-icons/react';
@@ -68,7 +69,7 @@ export function EditPatientModal({ patient, onClose, onSave }: EditPatientModalP
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-400 font-medium">Blood Type</label>
-            <select
+            <DropdownField
               className="input-field"
               value={bloodType}
               onChange={(e) => setBloodType(e.target.value)}
@@ -81,14 +82,14 @@ export function EditPatientModal({ patient, onClose, onSave }: EditPatientModalP
               <option>AB-</option>
               <option>O+</option>
               <option>O-</option>
-            </select>
+            </DropdownField>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="text-xs text-gray-400 font-medium">Status</label>
-            <select
+            <DropdownField
               className="input-field"
               value={status}
               onChange={(e) => setStatus(e.target.value)}
@@ -97,11 +98,11 @@ export function EditPatientModal({ patient, onClose, onSave }: EditPatientModalP
               <option>Discharged</option>
               <option>ICU</option>
               <option>Outpatient</option>
-            </select>
+            </DropdownField>
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-400 font-medium">Department</label>
-            <select
+            <DropdownField
               className="input-field"
               value={department}
               onChange={(e) => setDepartment(e.target.value)}
@@ -112,7 +113,7 @@ export function EditPatientModal({ patient, onClose, onSave }: EditPatientModalP
               <option>Pediatrics</option>
               <option>Surgery</option>
               <option>Laboratory</option>
-            </select>
+            </DropdownField>
           </div>
         </div>
 
@@ -267,7 +268,7 @@ export function ArchivePatientModal({ patient, onClose, onConfirm }: ArchivePati
         {/* Reason for Archiving */}
         <div className="space-y-1.5 pt-2">
           <label className="text-xs text-gray-400 font-medium">Reason for Archiving</label>
-          <select
+          <DropdownField
             className="input-field"
             value={selectedReason}
             onChange={(e) => setSelectedReason(e.target.value)}
@@ -277,7 +278,7 @@ export function ArchivePatientModal({ patient, onClose, onConfirm }: ArchivePati
                 {reason}
               </option>
             ))}
-          </select>
+          </DropdownField>
         </div>
 
         {/* Additional Notes */}
@@ -377,14 +378,14 @@ export function DeletePatientModal({ patient, onClose, onConfirm }: DeletePatien
         <p className="text-xs text-gray-400">
           <strong>Reason for Deletion:</strong>
         </p>
-        <select className="input-field mt-2">
+        <DropdownField className="input-field mt-2">
           <option>Select a reason...</option>
           <option>Duplicate record</option>
           <option>Data entry error</option>
           <option>Patient request</option>
           <option>Legal requirement</option>
           <option>Other</option>
-        </select>
+        </DropdownField>
       </div>
 
       <div className="flex gap-3">

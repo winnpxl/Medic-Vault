@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState, FormEvent } from 'react';
 import { Patient } from '../../types';
 
@@ -118,16 +119,16 @@ export function AddPatientModal({ onClose, onAdd }: AddPatientModalProps) {
 
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Gender</label>
-            <select name="gender" className="input-field" value={formData.gender} onChange={handleChange}>
+            <DropdownField name="gender" className="input-field" value={formData.gender} onChange={handleChange}>
               <option>Male</option>
               <option>Female</option>
               <option>Other</option>
-            </select>
+            </DropdownField>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Blood Type</label>
-            <select
+            <DropdownField
               name="bloodType"
               className="input-field"
               value={formData.bloodType}
@@ -141,7 +142,7 @@ export function AddPatientModal({ onClose, onAdd }: AddPatientModalProps) {
               <option>AB-</option>
               <option>O+</option>
               <option>O-</option>
-            </select>
+            </DropdownField>
           </div>
 
           <div className="space-y-1.5">
@@ -294,7 +295,7 @@ export function AddPatientModal({ onClose, onAdd }: AddPatientModalProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Department</label>
-            <select
+            <DropdownField
               name="department"
               className="input-field"
               value={formData.department}
@@ -307,17 +308,17 @@ export function AddPatientModal({ onClose, onAdd }: AddPatientModalProps) {
               <option>Emergency</option>
               <option>Oncology</option>
               <option>Laboratory</option>
-            </select>
+            </DropdownField>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Status</label>
-            <select name="status" className="input-field" value={formData.status} onChange={handleChange}>
+            <DropdownField name="status" className="input-field" value={formData.status} onChange={handleChange}>
               <option>Admitted</option>
               <option>Outpatient</option>
               <option>ICU</option>
               <option>Discharged</option>
-            </select>
+            </DropdownField>
           </div>
 
           <div className="space-y-1.5">

@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState, FormEvent } from 'react';
 
 interface CreatePublicFolderModalProps {
@@ -69,7 +70,7 @@ export function CreatePublicFolderModal({ onClose, onCreate }: CreatePublicFolde
 
         <div className="space-y-1.5">
           <label className="text-xs text-gray-600 font-medium">Access Expiry</label>
-          <select
+          <DropdownField
             className="input-field"
             value={formData.expiryDays}
             onChange={(e) => setFormData({ ...formData, expiryDays: parseInt(e.target.value) })}
@@ -80,7 +81,7 @@ export function CreatePublicFolderModal({ onClose, onCreate }: CreatePublicFolde
             <option value={60}>60 days</option>
             <option value={90}>90 days</option>
             <option value={365}>1 year</option>
-          </select>
+          </DropdownField>
           <p className="text-xs text-gray-500 mt-1">
             External access will expire after this period
           </p>

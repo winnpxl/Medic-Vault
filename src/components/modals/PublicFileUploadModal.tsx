@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState, useRef, ChangeEvent } from 'react';
 import { Upload, X, FileText } from '@phosphor-icons/react';
 
@@ -183,7 +184,7 @@ export function PublicFileUploadModal({ onClose, onUpload }: PublicFileUploadMod
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Medical Category</label>
-            <select
+            <DropdownField
               className="input-field appearance-none"
               value={medicalCategory}
               onChange={(e) => setMedicalCategory(e.target.value)}
@@ -196,7 +197,7 @@ export function PublicFileUploadModal({ onClose, onUpload }: PublicFileUploadMod
               <option>Discharge Summary</option>
               <option>Insurance</option>
               <option>Administrative</option>
-            </select>
+            </DropdownField>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
@@ -210,7 +211,7 @@ export function PublicFileUploadModal({ onClose, onUpload }: PublicFileUploadMod
             </div>
             <div className="space-y-1.5">
               <label className="text-xs text-gray-500 font-medium">Priority Level</label>
-              <select
+              <DropdownField
                 className="input-field"
                 value={priorityLevel}
                 onChange={(e) => setPriorityLevel(e.target.value)}
@@ -218,7 +219,7 @@ export function PublicFileUploadModal({ onClose, onUpload }: PublicFileUploadMod
                 <option>Normal</option>
                 <option>Urgent</option>
                 <option>Critical</option>
-              </select>
+              </DropdownField>
             </div>
           </div>
           <div className="space-y-1.5">

@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState } from 'react';
 import { DEPARTMENTS } from '../../constants';
 
@@ -57,7 +58,7 @@ export function CreateFolderModalContent({ onClose, onCreate }: CreateFolderModa
         </p>
         <div className="space-y-1.5">
           <label className="text-xs text-gray-500 font-medium">Parent Department</label>
-          <select
+          <DropdownField
             className="input-field w-full"
             value={parentDepartment}
             onChange={(e) => setParentDepartment(e.target.value)}
@@ -67,7 +68,7 @@ export function CreateFolderModalContent({ onClose, onCreate }: CreateFolderModa
                 {dept.name}
               </option>
             ))}
-          </select>
+          </DropdownField>
         </div>
       </section>
 
@@ -88,7 +89,7 @@ export function CreateFolderModalContent({ onClose, onCreate }: CreateFolderModa
           </div>
           <div className="space-y-1.5">
             <label className="text-xs text-gray-500 font-medium">Folder Type</label>
-            <select
+            <DropdownField
               className="input-field"
               value={folderType}
               onChange={(e) => setFolderType(e.target.value)}
@@ -97,7 +98,7 @@ export function CreateFolderModalContent({ onClose, onCreate }: CreateFolderModa
               <option>Department Folder</option>
               <option>Institutional Resource</option>
               <option>Temporary Review Folder</option>
-            </select>
+            </DropdownField>
           </div>
           <textarea
             className="input-field h-24 resize-none"

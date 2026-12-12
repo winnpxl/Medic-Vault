@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import React, { useState } from 'react';
 
 export function CreateDepartmentModalContent() {
@@ -16,13 +17,13 @@ export function CreateDepartmentModalContent() {
           <input type="text" className="input-field" placeholder="Department Name" />
           <div className="grid grid-cols-2 gap-4">
             <input type="text" className="input-field" placeholder="Department Code" />
-            <select className="input-field">
+            <DropdownField className="input-field">
               <option>Clinical</option>
               <option>Diagnostic</option>
               <option>Surgical</option>
               <option>Administrative</option>
               <option>Support Services</option>
-            </select>
+            </DropdownField>
           </div>
         </div>
       </section>
@@ -122,11 +123,11 @@ export function CreateDepartmentModalContent() {
         <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">
           Section 6: Status
         </p>
-        <select className="input-field">
+        <DropdownField className="input-field">
           <option>Active</option>
           <option>Inactive</option>
           <option>Under Setup</option>
-        </select>
+        </DropdownField>
       </section>
 
       <div className="pt-6 flex gap-3">

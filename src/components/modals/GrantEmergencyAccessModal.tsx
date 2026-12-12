@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import { useState } from 'react';
 import { Warning as AlertTriangle, LockSimpleOpen as LockOpen, MagnifyingGlass as Search } from '@phosphor-icons/react';
 
@@ -105,7 +106,7 @@ export function GrantEmergencyAccessModal({ onClose, onGrant }: GrantEmergencyAc
         <label className="block text-sm font-medium">
           Role / Reason <span className="text-red-500">*</span>
         </label>
-        <select
+        <DropdownField
           className="input-field"
           value={role}
           onChange={(e) => setRole(e.target.value)}
@@ -117,7 +118,7 @@ export function GrantEmergencyAccessModal({ onClose, onGrant }: GrantEmergencyAc
           <option value="senior-nurse-icu">Senior Nurse — ICU</option>
           <option value="radiologist-on-call">Radiologist On-Call</option>
           <option value="other">Other (requires written justification)</option>
-        </select>
+        </DropdownField>
       </div>
 
       {/* Access Scope */}

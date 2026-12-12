@@ -1,3 +1,4 @@
+import { DropdownField } from '../common/DropdownField';
 import React from 'react';
 
 export function AddUserModalContent() {
@@ -21,14 +22,14 @@ export function AddUserModalContent() {
         <p className="text-[10px] uppercase tracking-widest text-gray-500 font-bold">
           Section 2: Role Assignment
         </p>
-        <select className="input-field">
+        <DropdownField className="input-field">
           <option>Doctor</option>
           <option>Nurse</option>
           <option>Lab Scientist</option>
           <option>Admin</option>
           <option>Medical Records Officer</option>
           <option>External Specialist</option>
-        </select>
+        </DropdownField>
       </section>
 
       <section className="space-y-4">
@@ -36,11 +37,11 @@ export function AddUserModalContent() {
           Section 3: Department Assignment
         </p>
         <div className="space-y-4">
-          <select className="input-field">
+          <DropdownField className="input-field">
             <option>Primary Department</option>
             <option>Cardiology</option>
             <option>Radiology</option>
-          </select>
+          </DropdownField>
           <input
             type="text"
             className="input-field"

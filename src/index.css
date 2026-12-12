@@ -274,3 +274,47 @@ h1,h2,h3 { text-wrap: balance; }
 @media (max-width:1023px) { .vault-sidebar { display: none; } .vault-main { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } .vault-mobile-nav { display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 40; background: #fff; border-top: 1px solid #e2e2e7; padding-bottom: env(safe-area-inset-bottom); } .vault-mobile-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; font-size: 12px; color: #757580; } .vault-mobile-nav .is-active { color: #111113; background: #f5f5f6; } .vault-mobile-signout { display: block; padding: 10px; } .dna-folder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 16px; } }
 @media (max-width:639px) { :root { --panel-padding: 16px; } .workspace-root { padding: 12px; } .vault-context { display: none; } .vault-topbar { padding-bottom: 24px; } .workspace-page h1 { font-size: 26px; } .dna-metrics { grid-template-columns: 1fr; gap: 12px; } .dna-folder-grid { grid-template-columns: 1fr; } .record-empty { flex-direction: column; align-items: flex-start; } .record-empty .btn-primary { width: 100%; } .dna-event summary { align-items: flex-start; flex-direction: column; gap: 8px; } .dna-event dl { grid-template-columns: 1fr; padding: 16px; } .dna-pagination { align-items: flex-start; flex-direction: column; } input,select,textarea { font-size: 16px !important; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+
+/* DropdownField: 12px on every edge; the caret occupies its own 16px slot. */
+.dropdown-field { display: inline-flex; flex-direction: column; vertical-align: middle; min-width: 0; width: 100%; gap: 8px; color: #e5e7eb; }
+.dropdown-control { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 16px; align-items: center; gap: 12px; padding: 9px 12px; border: 1px solid #45454e; border-radius: 7px; background: #121212; min-height: 40px; }
+.dropdown-control select { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; margin: 0; border: 0; border-radius: inherit; padding: 12px 40px 12px 12px; outline: none; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 20px; cursor: pointer; text-overflow: ellipsis; color-scheme: dark; }
+.dropdown-caret { grid-column: 2; pointer-events: none; color: #9ca3af; }
+.dropdown-control:focus-within { border-color: #55555f; box-shadow: 0 0 0 3px #77777720; }
+.dropdown-control select:focus-visible { outline: none; }
+.dropdown-control:has(select option[value=""]:checked) { color: #92929c; }
+.dropdown-label { font-size: 13px; color: inherit; }
+.dropdown-description { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 18px; color: #92929c; }
+.dropdown-description svg { flex-shrink: 0; margin-top: 1px; }
+.workspace-root .dropdown-field { color: #242426; }
+.workspace-root .dropdown-control { background: #fff; border-color: #d4d4da; }
+.workspace-root .dropdown-control select { color-scheme: light; }
+.workspace-root .dropdown-caret { color: #757580; }
+.workspace-root .dropdown-control:focus-within { border-color: #55555f; box-shadow: 0 0 0 3px #24242612; }
+.dropdown-field[data-error] .dropdown-control { border-color: #c63333; }
+.dropdown-field[data-error] .dropdown-control:focus-within { box-shadow: 0 0 0 3px #c633331a; }
+.dropdown-field[data-error] .dropdown-description { color: #c63333; }
+.dropdown-field[data-disabled] .dropdown-control { background: #f5f5f6; border-color: #e2e2e7; color: #92929c; box-shadow: none; }
+.dropdown-field[data-disabled] select { cursor: not-allowed; opacity: 1; }
+.dropdown-field[data-disabled] .dropdown-caret { color: #b5b5bc; }
+.dna-toolbar > .dropdown-field { width: auto; min-width: 160px; }
+.workspace-switcher > .dropdown-field { max-width: 100%; }
+@media (hover:hover) and (pointer:fine) { .dropdown-field:not([data-disabled]):not([data-error]) .dropdown-control:hover { border-color: #9999a3; } }
+@media (max-width:639px) { .dropdown-control select { font-size: 16px; } }
+@media (forced-colors:active) { .dropdown-control select { appearance: auto; } .dropdown-caret { visibility: hidden; } }
+/* Keep the select in normal layout so automatic-width fields measure their text. */
+.dropdown-control select { position: relative; inset: auto; grid-column: 1 / -1; grid-row: 1; height: auto; padding: 0 28px 0 0; min-height: 20px; }
+.dropdown-caret { grid-row: 1; }
+
+/* Shared control geometry keeps mixed toolbars aligned. */
+.workspace-root .input-field,
+.workspace-root .btn-primary,
+.workspace-root .btn-secondary { line-height: 20px; }
+.workspace-root label > .dropdown-field { margin-top: 8px; }
+@media (pointer: coarse) {
+  .dropdown-control { min-height: 44px; padding-block: 11px; }
+  .workspace-root .input-field,
+  .workspace-root .btn-primary,
+  .workspace-root .btn-secondary { min-height: 44px; padding-block: 11px; }
+}
