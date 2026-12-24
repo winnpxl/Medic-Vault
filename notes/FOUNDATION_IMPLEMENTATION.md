@@ -6,7 +6,9 @@ Personal name and avatar persist through existing owner-only Firestore profiles.
 
 Production setup still required: deploy migrations; publish firestore.rules; verify Firebase email/reset delivery; provision and staff platform review using notes/ORGANIZATION_OPERATIONS.md; adopt the institution-wide explicit grant model or adjust policy before clinical use. Organization approval and role grants are not legal/security accreditation. No email delivery is claimed for invitations or review decisions; administrators manually share invitation links and users check status in-app.
 
-Not implemented: medical document storage/uploads, evidence document uploads, ownership transfer/recovery tooling, member removal, join requests, department administration, full audit export/access history, public folders/external sharing, live Firebase integration or visual browser acceptance. Those remain visible in the product blueprint; their old demo actions are not mounted as successful workflows. Personal records for other people remain unavailable. No production deployment or real-data migration was performed.
+Patient records now support document uploads and downloads. See the README for file limits, local development and production storage and scanning requirements. Production setup and live verification remain outstanding.
+
+Not implemented: evidence document uploads, ownership transfer/recovery tooling, member removal, join requests, department administration, full audit export/access history, public folders/external sharing, live Firebase integration or visual browser acceptance. Those remain visible in the product blueprint; their old demo actions are not mounted as successful workflows. Personal records for other people remain unavailable. No production deployment or real-data migration was performed.
 
 Additive migrations quarantine legacy demo records. Migration 0005 replaces single-patient workspace uniqueness with a personal-only unique key and backfills existing personal rows. Institution workspaces can own multiple records. Existing global role does not grant data access; explicit record grants default to none.
 

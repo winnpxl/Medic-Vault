@@ -1,4 +1,4 @@
-import { bigserial, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { foreignKey, bigserial, index, integer, jsonb, pgTable, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 
 // Phase 0: same shape as the old SQLite tables. Phase 1 adds organizations and
 // scopes every table by organization_id (see notes/PRODUCT_ROADMAP.md).
@@ -75,7 +75,7 @@ export const workspacePatients = pgTable("workspace_patients", {
   lastUpdated: text("last_updated").notNull(),
   version: integer("version").notNull().default(1),
   archivedAt: timestamp("archived_at", { withTimezone: true }),
-}, (t) => [index("workspace_patient_idx").on(t.workspaceId)]);
+}, (t) => [uniqueIndex("workspace_patient_pair").on(t.workspaceId, t.id)]);
 
 export const invitations = pgTable("invitations", {
   id: text("id").primaryKey(), workspaceId: text("workspace_id").notNull().references(() => workspaces.id),
@@ -89,3 +89,25 @@ export const verificationReviews = pgTable("verification_reviews", {
   reviewerUid: text("reviewer_uid").notNull(), outcome: text("outcome").notNull(), reason: text("reason").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+export const patientDocuments = pgTable("patient_documents", {
+  id: text("id").primaryKey(),
+  workspaceId: text("workspace_id").notNull(),
+  patientId: text("patient_id").notNull(),
+  name: text("name").notNull(),
+  category: text("category").notNull(),
+  mime: text("mime").notNull(),
+  bytes: integer("bytes").notNull(),
+  checksum: text("checksum").notNull(),
+  uploadedBy: text("uploaded_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  readyAt: timestamp("ready_at", { withTimezone: true }),
+}, (t) => [
+  foreignKey({
+    name: "document_workspace_patient_fk",
+    columns: [t.workspaceId, t.patientId],
+    foreignColumns: [workspacePatients.workspaceId, workspacePatients.id],
+  }),
+  uniqueIndex("patient_document_content").on(t.patientId, t.checksum),
+  index("document_ready_idx").on(t.readyAt, t.createdAt),
+]);

@@ -1,3 +1,4 @@
+import { cleanPendingDocuments } from './documents';
 import { workspaceApi } from './workspaces';
 import express from "express";
 import { createServer as createViteServer } from "vite";
@@ -83,6 +84,9 @@ async function startServer() {
   // Single replica for now, so migrating on boot is safe. With several replicas,
   // move this to a Railway pre-deploy command (`npm run db:migrate`).
   await runMigrations();
+  const sweep = () => cleanPendingDocuments().catch(() => console.warn('Document cleanup unavailable.'));
+  void sweep();
+  setInterval(sweep, 3600000).unref();
   if (!config.isProduction && process.env.SEED_DEMO_DATA === "true") {
     const seeded = await seedDemoPatientsIfEmpty();
     if (seeded > 0) console.log(`Seeded ${seeded} demo patients`);

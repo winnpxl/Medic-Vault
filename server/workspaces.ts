@@ -1,5 +1,7 @@
-import { Router, type Request, type Response, type NextFunction } from 'express';
-import { and, eq, isNull } from 'drizzle-orm';
+import { documentApi } from './documents';
+import { recordAccess, route } from './recordAccess';
+import { Router, type Request } from 'express';
+import { and, desc, eq, isNull } from 'drizzle-orm';
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { z } from 'zod';
 import { db } from './db/client';
@@ -12,19 +14,7 @@ workspaceApi.use((req, _res, next) => {
   if (!req.user?.emailVerified) { next(new HttpError(403, 'Verify your email before opening a workspace.')); return; }
   next();
 });
-const route = (fn: (req: Request, res: Response) => Promise<void>) => (req: Request, res: Response, next: NextFunction) => { fn(req, res).catch(next); };
-async function access(req: Request, write = false) {
-  const wid = z.string().min(1).parse(req.params.wid);
-  const [row] = await db.select({ workspace: workspaces, role: memberships.role, recordAccess: memberships.recordAccess }).from(workspaces)
-    .innerJoin(memberships, and(eq(memberships.workspaceId, workspaces.id), eq(memberships.uid, req.user!.uid)))
-    .where(eq(workspaces.id, wid));
-  if (!row) throw new HttpError(404, 'Workspace not found');
-  if (row.workspace.status !== 'active') throw new HttpError(403, 'Organization review is pending. Use your personal workspace while you wait.');
-  // Clinical access is an explicit institution-wide owner grant, never a global role.
-  if (row.workspace.kind === 'organization' && !(write ? row.recordAccess === 'edit' : ['view','edit'].includes(row.recordAccess))) throw new HttpError(403, 'An organization owner must explicitly grant record access.');
-  if (row.workspace.kind === 'personal' && write && row.role !== 'owner') throw new HttpError(403, 'You cannot change records in this workspace.');
-  return row.workspace;
-}
+workspaceApi.use(documentApi);
 async function audit(req: Request, action: string, id: string) {
   await logAuditEvent({ actorUid: req.user!.uid, actorEmail: req.user!.email, actorRole: 'workspace_owner', action, resourceType: 'workspace', resourceId: id });
 }
@@ -54,14 +44,14 @@ workspaceApi.post('/workspaces/organizations', route(async (req, res) => {
   res.status(201).json({ ...result, role: 'owner' });
 }));
 workspaceApi.get('/workspaces/:wid/patients', route(async (req, res) => {
-  const ws = await access(req);
+  const { workspace: ws } = await recordAccess(req);
   const archived = req.query.archived === 'true';
   const rows = await db.select().from(workspacePatients).where(and(eq(workspacePatients.workspaceId, ws.id), ...(archived ? [] : [isNull(workspacePatients.archivedAt)])));
   res.json(rows);
 }));
 const patientInput = z.object({ name: z.string().trim().min(1).max(160), age: z.number().int().min(0).max(150), status: z.enum(['Personal record','Active','Discharged']), department: z.string().trim().max(100) }).strict();
 workspaceApi.post('/workspaces/:wid/patients', route(async (req, res) => {
-  const ws = await access(req, true);
+  const { workspace: ws } = await recordAccess(req, true);
   // MVP is explicitly self-record only, no dependant/third-party representation.
   const input = patientInput.parse(req.body);
   if (ws.kind === 'personal' && (input.status !== 'Personal record' || input.department !== '')) throw new HttpError(400, 'Personal records cannot have an institution department or admission status.');
@@ -75,7 +65,7 @@ workspaceApi.post('/workspaces/:wid/patients', route(async (req, res) => {
   res.status(201).json(result);
 }));
 workspaceApi.patch('/workspaces/:wid/patients/:pid', route(async (req, res) => {
-  const ws = await access(req, true);
+  const { workspace: ws } = await recordAccess(req, true);
   const input = patientInput.extend({ version: z.number().int().positive() }).parse(req.body);
   if (ws.kind === 'personal' && (input.status !== 'Personal record' || input.department !== '')) throw new HttpError(400, 'Personal records cannot have an institution department or admission status.');
   const [patient] = await db.update(workspacePatients).set({ name: input.name, age: input.age, status: input.status, department: input.department, version: input.version + 1, lastUpdated: new Date().toISOString() })
@@ -85,7 +75,7 @@ workspaceApi.patch('/workspaces/:wid/patients/:pid', route(async (req, res) => {
   res.json(patient);
 }));
 workspaceApi.post('/workspaces/:wid/patients/:pid/archive', route(async (req, res) => {
-  const ws = await access(req, true);
+  const { workspace: ws } = await recordAccess(req, true);
   const input = z.object({ archived: z.boolean(), version: z.number().int().positive() }).strict().parse(req.body);
   const [patient] = await db.update(workspacePatients).set({ archivedAt: input.archived ? new Date() : null, version: input.version + 1, lastUpdated: new Date().toISOString() })
     .where(and(eq(workspacePatients.id, String(req.params.pid)), eq(workspacePatients.workspaceId, ws.id), eq(workspacePatients.version, input.version))).returning();
@@ -185,6 +175,6 @@ workspaceApi.get('/workspaces/:wid/activity',route(async(req,res)=>{
   const [membership]=await db.select().from(memberships).where(and(eq(memberships.workspaceId,String(req.params.wid)),eq(memberships.uid,req.user!.uid)));
   if(!membership || !['owner','admin'].includes(membership.role)) throw new HttpError(403,'Administrator access required.');
   const {auditLogs}=await import('./db/schema');
-  const rows=await db.select({id:auditLogs.id,action:auditLogs.action,actor:auditLogs.actorUid,createdAt:auditLogs.createdAt}).from(auditLogs).where(eq(auditLogs.resourceId,String(req.params.wid))).limit(100);
+  const rows=await db.select({id:auditLogs.id,action:auditLogs.action,actor:auditLogs.actorUid,createdAt:auditLogs.createdAt}).from(auditLogs).where(eq(auditLogs.resourceId,String(req.params.wid))).orderBy(desc(auditLogs.id)).limit(100);
   res.json(rows);
 }));

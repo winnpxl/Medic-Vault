@@ -43,6 +43,13 @@
       "when": 1797060597777,
       "tag": "0005_chubby_wolf_cub",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798152256320,
+      "tag": "0006_patient_documents",
+      "breakpoints": true
     }
   ]
 }

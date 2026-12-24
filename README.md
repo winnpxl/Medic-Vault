@@ -133,11 +133,22 @@ npm run lint
 - Create new departments with custom settings
 - Manage department permissions and access controls
 
-### File Upload
-- Upload medical files with drag-and-drop support
-- Add metadata (title, category, date, priority, physician, tags)
-- Set access controls and sensitivity levels
-- Support for multiple file formats (PDF, JPG, PNG, DOCX, DICOM)
+### Medical documents
+
+Open My personal record, or choose View record in the patient registry. Select a PDF, JPEG or PNG up to 4 MiB, choose a category and select Upload document. A record can hold up to 100 documents and 100 MiB. Uploading identical bytes to the same record returns the existing file.
+
+Personal owners and organization members with edit access can upload. View access permits downloads. Archived records retain their documents and block uploads. Uploads and downloads appear in workspace activity.
+
+For local development, run `npm run dev` and use synthetic files only. Development stores files under `data/documents` without malware scanning. Tests use memory. Keep development databases separate from production.
+
+#### Production setup
+
+- Apply migration 0006 with the existing migration runner. The API runs migrations at startup.
+- Configure the API with `NODE_ENV=production` and `DOCUMENT_BUCKET` set to a dedicated private Google Cloud Storage bucket name. Grant the Firebase Admin service account object read, create and delete access. Deny public and direct client access. Keep bucket credentials server-side.
+- Install ClamAV with `clamscan` on the API host and maintain current signatures. The API scans the bounded upload from memory before writing bytes to storage. Missing storage configuration disables the feature. A scanner failure blocks the upload.
+- Confirm the proxy allows 4 MiB uploads. Verify the deployed flow with synthetic files, including permissions, scanner rejection and download. Confirm storage location, retention, backup and access policies before using patient data.
+
+The database stores the filename and category. Object names use random IDs. Only finalized files appear in the list. Failed writes trigger cleanup, and the server retries pending rows older than one hour at startup and hourly. Cancellation stops the client transfer. If the server already received the file, check the list before retrying.
 
 ### Notifications
 - Real-time notifications for patient updates
