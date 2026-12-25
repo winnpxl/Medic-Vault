@@ -4,14 +4,13 @@ import { AppLayout } from './AppLayout';
 import { OrganizationConsole } from './OrganizationConsole';
 import { auth } from '../lib/firebase';
 import { sendEmailVerification } from 'firebase/auth';
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { WorkspaceContext } from './WorkspaceContext';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../contexts/AuthContext';
 import { workspaceRequest, type Workspace } from '../api/workspaces';
 import { useLocation, useNavigate } from 'react-router';
-const WorkspaceContext = createContext<Workspace | null>(null);
-export function useWorkspace() { return useContext(WorkspaceContext); }
-export function WorkspaceGate({ children }: { children: ReactNode }) {
+export function WorkspaceGate({ children }: { children?: ReactNode }) {
   const { user, signOut } = useAuth();
   const cache = useQueryClient();
   const navigate = useNavigate();
@@ -43,6 +42,6 @@ export function WorkspaceGate({ children }: { children: ReactNode }) {
       {[['name','Organization name'],['country','Country'],['locality','City or locality'],['contactEmail','Organization contact email'],['authority','Your role and authority to set up this institution']].map(([name,label]) => <label className="block" key={name}>{label}<input name={name} required minLength={name === 'authority' ? 10 : 2} maxLength={name === 'authority' ? 1000 : 160} type={name === 'contactEmail' ? 'email' : 'text'} className="input-field mt-1" /></label>)}
       <label className="block">Institution type<DropdownField name="institutionType" className="input-field"><option>Hospital</option><option>Clinic</option><option>Other health institution</option></DropdownField></label>
       <p role="alert">{error}</p><button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save organization for review'}</button>
-    </form></AppLayout> : workspace?.kind === 'organization' && !location.pathname.endsWith('/settings') && !location.pathname.endsWith('/join') && (workspace.status !== 'active' || location.pathname.endsWith('/organization')) ? <AppLayout><OrganizationConsole key={workspace.id} workspace={workspace} refresh={() => query.refetch()} /></AppLayout> : <div className="flex-1 min-h-0" key={workspace?.id}>{children}</div>}
+    </form></AppLayout> : workspace?.kind === 'organization' && !location.pathname.endsWith('/settings') && !location.pathname.endsWith('/join') && (workspace.status !== 'active' || location.pathname.endsWith('/organization')) ? <AppLayout><OrganizationConsole key={workspace.id} workspace={workspace} refresh={() => query.refetch()} /></AppLayout> : <div className="flex-1 min-h-0" key={workspace?.id}>{children ?? <AppLayout />}</div>}
   </div></WorkspaceContext.Provider>;
 }

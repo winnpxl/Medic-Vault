@@ -1,4 +1,3 @@
-import { WorkspaceGate } from './WorkspaceGate';
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../contexts/AuthContext';
@@ -9,7 +8,7 @@ import { paths } from './paths';
 // as separate chunks, so visitors only download what they're about to see.
 const LandingPage = lazy(() => import('../components/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
 const AuthScreen = lazy(() => import('../components/auth/AuthScreen').then((m) => ({ default: m.AuthScreen })));
-const AppLayout = lazy(() => import('./AppLayout').then((m) => ({ default: m.AppLayout })));
+const WorkspaceGate = lazy(() => import('./WorkspaceGate').then((m) => ({ default: m.WorkspaceGate })));
 const page = (name: keyof typeof import('./pages')) =>
   lazy(() => import('./pages').then((m) => ({ default: m[name] as ComponentType })));
 const DashboardPage = page('DashboardPage');
@@ -118,7 +117,7 @@ export function createAppRouter() {
         {
           element: (
             <Loadable>
-              <WorkspaceGate><AppLayout /></WorkspaceGate>
+              <WorkspaceGate />
             </Loadable>
           ),
           children: [

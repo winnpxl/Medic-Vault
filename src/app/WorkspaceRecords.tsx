@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { FolderSimple, ArrowUpRight, Heartbeat as FileHeart, Pulse as Activity, UserCircle as UserRound, Plus, ShieldCheck } from '@phosphor-icons/react';
 import { useQuery } from '@tanstack/react-query';
-import { useWorkspace } from './WorkspaceGate';
+import { useWorkspace } from './WorkspaceContext';
 import { workspaceRequest } from '../api/workspaces';
 interface RecordData { id: string; name: string; age: number; files: number; status: string; version: number; archivedAt: string | null; lastUpdated: string; }
 export function WorkspaceRecords({ dashboard = false }: { dashboard?: boolean }) {

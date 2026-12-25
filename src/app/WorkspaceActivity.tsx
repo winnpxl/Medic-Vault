@@ -2,7 +2,7 @@ import { DropdownField } from '../components/common/DropdownField';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { CaretDown } from '@phosphor-icons/react';
-import { useWorkspace } from './WorkspaceGate';
+import { useWorkspace } from './WorkspaceContext';
 import { workspaceRequest } from '../api/workspaces';
 export function WorkspaceActivity() {
   const ws = useWorkspace();

@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState, type ReactNode } from 'react';
 import { Pulse as Activity, SquaresFour as LayoutDashboard, Heartbeat as FileHeart, UserCircle as UserRound, SignOut as LogOut, ShieldCheck, Buildings as Building2, MagnifyingGlass, ArrowRight } from '@phosphor-icons/react';
 import { useAuth } from '../contexts/AuthContext';
-import { useWorkspace } from './WorkspaceGate';
+import { useWorkspace } from './WorkspaceContext';
 export function AppLayout({ children }: { children?: ReactNode }) {
   const { user, signOut } = useAuth();
   const workspace = useWorkspace();
