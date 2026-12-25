@@ -75,7 +75,6 @@ function RequireAuth() {
 
 function LandingRoute() {
   const { user, loading } = useAuth();
-  const navigate = useNavigate();
   // A returning user (saved Firebase login) goes straight to the app's loading
   // screen instead of seeing the landing page while the session is re-validated.
   if (user || (loading && hasPersistedSession())) {
@@ -83,14 +82,14 @@ function LandingRoute() {
   }
   return (
     <Loadable>
-      <LandingPage onEnter={() => navigate('/login')} />
+      <LandingPage />
     </Loadable>
   );
 }
 
-function LoginRoute() {
-  const { user, loading } = useAuth();
+function LoginRoute({ signup = false }: { signup?: boolean }) {
   const navigate = useNavigate();
+  const { user, loading } = useAuth();
   const location = useLocation();
   if (user) {
     const from = (location.state as FromState)?.from;
@@ -101,7 +100,11 @@ function LoginRoute() {
   }
   return (
     <Loadable>
-      <AuthScreen onBack={() => navigate('/')} />
+      <AuthScreen
+        signup={signup}
+        onSwitch={() => navigate(signup ? '/login' : '/signup', { replace: true, state: location.state })}
+        onBack={() => navigate('/')}
+      />
     </Loadable>
   );
 }
@@ -110,6 +113,7 @@ export function createAppRouter() {
   return createBrowserRouter([
     { path: '/', element: <LandingRoute /> },
     { path: '/login', element: <LoginRoute /> },
+    { path: '/signup', element: <LoginRoute signup /> },
     {
       path: '/app',
       element: <RequireAuth />,

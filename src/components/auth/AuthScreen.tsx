@@ -6,10 +6,12 @@ import { UserRole } from '../../types';
 
 interface AuthScreenProps {
   onBack?: () => void;
+  signup: boolean;
+  onSwitch: () => void;
 }
 
-export function AuthScreen({ onBack }: AuthScreenProps) {
-  const [isLogin, setIsLogin] = useState(true);
+export function AuthScreen({ onBack, signup, onSwitch }: AuthScreenProps) {
+  const isLogin = !signup;
   const [intent, setIntent] = useState<'individual' | 'organization'>(() => sessionStorage.getItem('account-intent') === 'organization' ? 'organization' : 'individual');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -102,8 +104,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
 
             <div className="space-y-4 max-w-md">
               <p className="text-lg text-gray-300">
-                Medic Vault is your complete people platform designed to simplify medical files storage and enhance
-                productivity.
+                Organize your personal health records and manage patient files in a separate clinic workspace.
               </p>
             </div>
           </div>
@@ -290,7 +291,7 @@ export function AuthScreen({ onBack }: AuthScreenProps) {
                 {isLogin ? "Don't have an account? " : 'Already have an account? '}
                 <button
                   onClick={() => {
-                    setIsLogin(!isLogin);
+                    onSwitch();
                     setError('');
                   }}
                   className="text-orange-primary hover:text-orange-600 transition-colors font-medium"

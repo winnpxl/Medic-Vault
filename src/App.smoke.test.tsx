@@ -42,3 +42,48 @@ describe('workspace application', () => {
   });
   it('redirects unauthenticated deep links to sign in', async () => { state.signedIn=false; render(<App />); expect(await screen.findByRole('button',{name:'Sign in with Google'})).toBeInTheDocument(); expect(window.location.pathname).toBe('/login'); });
 });
+
+describe('public landing page', () => {
+  beforeEach(() => {
+    state.signedIn = false;
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('opens registration directly and keeps the sign-in route in sync', async () => {
+    render(<App />);
+    fireEvent.click(await screen.findByRole('link', { name: 'Create an account' }));
+    expect(await screen.findByRole('heading', { name: 'Create your account' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/signup');
+    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }));
+    expect(await screen.findByRole('heading', { name: 'Welcome Back' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
+  });
+
+  it('marks public folders as planned and switches between sample file sets', async () => {
+    render(<App />);
+    const section = await screen.findByRole('region', { name: 'Public folders' });
+    expect(section).toHaveTextContent('Planned feature');
+    expect(section).toHaveTextContent('Sample files · Referral letter and Chest X-ray');
+    const followUp = screen.getByRole('button', { name: 'Follow-up', pressed: false });
+    fireEvent.click(followUp);
+    expect(followUp).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Referral' })).toHaveAttribute('aria-pressed', 'false');
+    expect(section).toHaveTextContent('Sample files · Visit summary and Lab report');
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('lets visitors search a sample registry, inspect a record and try permissions', async () => {
+    render(<App />);
+    const search = await screen.findByRole('searchbox', { name: 'Search sample patients' });
+    fireEvent.change(search, { target: { value: '1043' } });
+    expect(screen.queryByText('Ada Okafor')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Tomi Bello/ }));
+    expect(screen.getByText('Knee scan')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Back to registry' }));
+    expect(screen.getByRole('searchbox')).toHaveValue('1043');
+    fireEvent.click(screen.getByRole('button', { name: /Manage team access/ }));
+    const access = screen.getByRole('combobox', { name: /Maya Cole/ });
+    fireEvent.change(access, { target: { value: 'None' } });
+    expect(access).toHaveValue('None');
+  });
+});
