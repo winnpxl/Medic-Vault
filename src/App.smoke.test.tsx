@@ -1,13 +1,25 @@
 /* @vitest-environment jsdom */
 import '@testing-library/jest-dom/vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReactNode } from 'react';
 const state = vi.hoisted(() => ({ signedIn: true, organization: false }));
 vi.mock('./lib/firebase', () => ({ auth: { currentUser: null } }));
 vi.mock('./contexts/AuthContext', () => ({ AuthProvider: ({children}: {children: ReactNode}) => children, useAuth: () => ({ user: state.signedIn ? {uid:'test',displayName:'Alice',email:'alice@example.com',role:'staff',emailVerified:true} : null,loading:false,signOut:vi.fn(),signIn:vi.fn(),signUp:vi.fn(),resetPassword:vi.fn(),signInWithGoogle:vi.fn(),saveProfile:vi.fn() }) }));
 vi.mock('./api/workspaces', () => ({ workspaceRequest: vi.fn(async (path: string) => path === '/workspaces' ? [{id:'personal:test',name:'Personal workspace',kind:'personal',role:'owner',status:'active',details:{}}, ...(state.organization ? [{id:'org:test',name:'Test clinic',kind:'organization',role:'owner',status:'pending',details:{}}] : [])] : path.endsWith('/organization') ? {reviews:[]} : []) }));
 import App from './App';
+
+// Load the real lazy route modules before Testing Library starts its UI timers.
+// Otherwise the first test also pays for Vite's cold transforms on CI.
+beforeAll(async () => {
+  await Promise.all([
+    import('./app/WorkspaceGate'),
+    import('./app/pages'),
+    import('./components/auth/AuthScreen'),
+    import('./components/landing/LandingPage'),
+  ]);
+});
+
 describe('workspace application', () => {
   beforeEach(() => { state.signedIn=true; state.organization=false; sessionStorage.clear(); window.history.replaceState(null,'','/app'); });
   it('shows workspace identity and an honest persisted-data empty state', async () => { render(<App />); expect(await screen.findByRole('heading',{name:'Your workspace'})).toBeInTheDocument(); expect(screen.getByLabelText('Workspace')).toBeInTheDocument(); expect(await screen.findByText('No personal record yet')).toBeInTheDocument(); fireEvent.click(screen.getByRole('button',{name:'Create my record'})); expect(await screen.findByRole('button',{name:'Save my record'})).toBeInTheDocument(); });
