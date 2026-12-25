@@ -41,8 +41,10 @@ export async function createApp() {
       return;
     }
 
-    res.status(200).json({
+    res.set("Cache-Control", "no-store").status(200).json({
       status: "ready",
+      environment: process.env.RAILWAY_ENVIRONMENT_NAME,
+      revision: process.env.RAILWAY_GIT_COMMIT_SHA,
       dependencies: {
         database: "up",
       },

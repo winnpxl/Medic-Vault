@@ -1,0 +1,59 @@
+name: Deploy staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: medic-vault-staging
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful CI on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?event=push&head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+          if [[ "$conclusion" != success ]]; then
+            echo "::error::Wait for successful CI on this commit before deploying."
+            exit 1
+          fi
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: staging
+      url: ${{ vars.STAGING_URL }}
+    env:
+      STAGING_URL: ${{ vars.STAGING_URL }}
+      PROJECT_ID: ${{ vars.RAILWAY_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check staging configuration
+        run: |
+          [[ "$STAGING_URL" =~ ^https://[a-zA-Z0-9.-]+$ ]] || { echo "::error::Set STAGING_URL to the HTTPS staging origin"; exit 1; }
+          : "${PROJECT_ID:?Set the staging environment variable RAILWAY_PROJECT_ID}"
+      - name: Install Railway CLI
+        run: npm install --global @railway/cli@5.71.0
+      - name: Deploy the verified commit to Railway staging
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_STAGING_TOKEN }}
+        run: |
+          : "${RAILWAY_TOKEN:?Configure RAILWAY_STAGING_TOKEN for staging only}"
+          railway redeploy --project "$PROJECT_ID" --environment staging --service medic-vault --commit "$GITHUB_SHA" --yes
+      - name: Verify revision and readiness
+        run: node scripts/check-deployment.mjs "$STAGING_URL" staging "$GITHUB_SHA"

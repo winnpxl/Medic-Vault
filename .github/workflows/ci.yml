@@ -55,3 +55,22 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify production startup on disposable Postgres
+        env:
+          NODE_ENV: production
+          HOST: 127.0.0.1
+          PORT: 38681
+          RAILWAY_ENVIRONMENT_NAME: ci
+          RAILWAY_GIT_COMMIT_SHA: ${{ github.sha }}
+          VITE_FIREBASE_API_KEY: offline-demo
+          VITE_FIREBASE_AUTH_DOMAIN: offline-demo.invalid
+          VITE_FIREBASE_PROJECT_ID: offline-demo
+          VITE_FIREBASE_STORAGE_BUCKET: offline-demo.invalid
+          VITE_FIREBASE_MESSAGING_SENDER_ID: "100000000000"
+          VITE_FIREBASE_APP_ID: offline-demo
+        run: |
+          node --import tsx server/index.ts &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node scripts/check-deployment.mjs "http://127.0.0.1:$PORT" ci "$GITHUB_SHA" 30
