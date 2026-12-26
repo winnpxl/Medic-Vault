@@ -49,7 +49,7 @@ documentApi.get(base, route(async (req, res) => {
   const [patient] = await db.select({ id: patients.id }).from(patients).where(patientScope(req));
   if (!patient) throw new HttpError(404, 'Record unavailable.');
   const documents = await db.select(metadata).from(docs)
-    .where(and(documentScope(req), isNotNull(docs.readyAt))).orderBy(desc(docs.createdAt));
+    .where(and(documentScope(req), isNotNull(docs.readyAt))).orderBy(desc(docs.createdAt), docs.id);
   res.json({ documents, storageMode });
 }));
 

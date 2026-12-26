@@ -1,0 +1,38 @@
+.mv-auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 76px 24px 48px;
+  background: #faf9f5;
+  color: #1e1e1b;
+  color-scheme: light;
+  font-size: 16px;
+}
+.mv-auth section { width: min(100%, 396px); min-width: 0; overflow-wrap: anywhere; }
+.mv-auth section > img { margin: auto; }
+.mv-auth h1 { font-size: clamp(32px, 5vw, 42px); text-align: center; line-height: 1.1; letter-spacing: -.04em; margin: 18px 0 30px; }
+.mv-auth p { line-height: 1.5; color: #595953; text-align: center; }
+.mv-auth p[role=alert] { color: #a03014; text-align: left; font-size: 15px; }
+.mv-auth button { min-height: 44px; }
+.mv-auth :focus-visible { outline: 3px solid #bd480c; outline-offset: 3px; }
+.auth-back { position: absolute; top: 20px; left: clamp(20px, 5vw, 80px); display: flex; align-items: center; gap: 8px; }
+.auth-action { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; border-radius: 100px; background: #1e1e1b; color: white; }
+.auth-action:not(:disabled):hover { background: #373730; }
+.auth-google { background: white; border: 1px solid #d3d2ca; color: #1e1e1b; }
+.auth-google:not(:disabled):hover { background: #f2f2ec; }
+.auth-divider { display: flex; align-items: center; gap: 16px; margin: 22px 0; color: #63635e; font-size: 14px; }
+.auth-divider::before, .auth-divider::after { content: ''; height: 1px; flex: 1; background: #dbdad3; }
+.mv-auth form { display: grid; gap: 20px; }
+.mv-auth p + form { margin-top: 24px; }
+.mv-auth label { font-size: 15px; }
+.mv-auth input:not([type=checkbox]) { display: block; margin-top: 7px; background: white; width: 100%; min-height: 49px; padding: 10px 14px; border: 1px solid #cfcec6; border-radius: 12px; font-size: 16px; }
+.mv-auth .auth-password input:not([type=checkbox]) { padding-right: 52px; }
+.auth-password { position: relative; }
+.auth-link { color: #a0390b; text-decoration: underline; text-underline-offset: 3px; }
+.auth-password .auth-link { position: absolute; right: 0; top: -10px; font-size: 14px; }
+.auth-eye { position: absolute; bottom: 2px; right: 2px; width: 46px; display: grid; place-items: center; }
+.auth-check { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.mv-auth .auth-check input { border: 1px solid #96968e; }
+.auth-switch { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; justify-content: center; font-size: 15px; }
+.mv-auth .auth-verification { display: grid; gap: 18px; }
+.mv-auth .auth-verification h1 { margin: 0; }

@@ -74,6 +74,24 @@ describe('patient documents', () => {
     await as(request(app).get(url), uid).expect(200);
   });
 
+  it('resolves detail links only inside the current workspace and rechecks grants', async () => {
+    const { wid, pid, base, uid } = await fixture('organization');
+    const path = base + '/patients/' + pid;
+    const viewer = randomUUID();
+    await db.insert(memberships).values({ id: viewer, workspaceId: wid, uid: viewer, role: 'admin', recordAccess: 'none' });
+    await as(request(app).get(path), viewer).expect(403);
+    await as(request(app).get(path), 'other').expect(404);
+    const personal = await fixture();
+    await as(request(app).get(personal.base + '/patients/' + pid), personal.uid).expect(404);
+    await db.update(memberships).set({ recordAccess: 'view' }).where(eq(memberships.id, viewer));
+    const result = await as(request(app).get(path), viewer).expect(200);
+    expect(result.body).toMatchObject({ id: pid, workspaceId: wid, canEdit: false });
+    expect(result.headers['cache-control']).toContain('no-store');
+    expect((await as(request(app).get(path), uid)).body.canEdit).toBe(true);
+    await db.update(memberships).set({ recordAccess: 'none' }).where(eq(memberships.id, viewer));
+    await as(request(app).get(path), viewer).expect(403);
+  });
+
   it('rejects mismatched content, unsupported types, oversized files and invalid metadata', async () => {
     const { uid, path } = await fixture();
     await upload(path, uid, pdf).expect(415);

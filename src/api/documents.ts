@@ -1,9 +1,10 @@
 import { documentType, type PatientDocument } from '../../shared/documents';
+import { RequestError } from './recordErrors';
 import { auth } from '../lib/firebase';
 
 async function authorization(uid: string) {
   const user = auth.currentUser;
-  if (!user || user.uid !== uid) throw new Error('Your session ended. Sign in again.');
+  if (!user || user.uid !== uid) throw new RequestError(401, 'Your session ended. Sign in again.');
   return 'Bearer ' + await user.getIdToken();
 }
 
@@ -24,7 +25,7 @@ export async function uploadDocument(path: string, uid: string, file: File, cate
     };
     xhr.onload = () => {
       if (xhr.status >= 200 && xhr.status < 300 && xhr.response?.id) resolve(xhr.response);
-      else reject(new Error(xhr.response?.error || 'Upload failed. Please retry.'));
+      else reject(new RequestError(xhr.status, xhr.response?.error || 'Upload failed. Please retry.'));
     };
     xhr.onerror = xhr.ontimeout = () => reject(new Error('Connection lost. Retry to check or finish this upload.'));
     xhr.onabort = () => reject(new DOMException('Upload cancelled', 'AbortError'));
@@ -39,7 +40,7 @@ export async function downloadDocument(path: string, uid: string, document: Pati
   });
   if (!response.ok) {
     const data = await response.json().catch(() => null);
-    throw new Error(data?.error || 'Download failed. Please retry.');
+    throw new RequestError(response.status, data?.error || 'Download failed. Please retry.');
   }
   const blob = await response.blob();
   signal.throwIfAborted();

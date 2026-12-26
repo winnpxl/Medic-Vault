@@ -1,0 +1,70 @@
+.record-summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+.record-summary > div { min-width: 0; }
+.record-summary p.text-sm { color: #60606b; }
+.record-summary > div:empty { display: none; }
+.record-documents { container-type: inline-size; }
+.record-documents :is(button, input):focus-visible { outline: 2px solid #9e430b; outline-offset: 3px; }
+.document-heading, .history-toolbar, .history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.document-heading { flex-wrap: wrap; }
+.document-heading > div { min-width: 0; }
+.document-heading p, .history-order, .history-category, .history-detail p { font-size: 13px; color: #60606b; }
+.document-heading p { margin-top: 3px; }
+.workspace-root .record-documents form { max-width: none; border: 1px solid #e2e2e7; background: #fafafb; padding: 16px; border-radius: 10px; }
+.record-documents input[type=file] { min-height: 42px; font-size: 14px; }
+.record-documents input::file-selector-button { padding: 10px 12px; margin-right: 10px; border-radius: 7px; border: 1px solid #d4d4da; background: white; cursor: pointer; }
+.history-toolbar { padding-top: 18px; border-top: 1px solid #eeeef1; }
+.history-views { display: flex; border-radius: 10px; padding: 4px; background: #f1f1f4; }
+.history-views button, .history-search { display: flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 38px; font-size: 14px; color: #55555f; }
+.history-views button { border-radius: 7px; justify-content: center; }
+.history-views button[aria-pressed=true] { background: #fff; color: #19191e; box-shadow: 0 1px 3px #1212211a, 0 0 0 1px #1212210a; font-weight: 600; }
+.history-search { min-width: 0; min-height: 44px; border: 1px solid #dedee4; border-radius: 8px; }
+.history-search input { width: 100%; min-width: 0; color: #242426; }
+.history-search svg { flex: none; }
+.history-order, .history-empty { padding-top: 18px; }
+.history-empty { color: #60606b; }
+.history-empty button { margin-top: 10px; }
+.history-timeline h3 { margin: 22px 0 4px; }
+.history-row { padding: 17px 0; position: relative; }
+.history-icon { flex: none; display: grid; place-items: center; border-radius: 10px; width: 42px; height: 42px; background: #f0f0f4; color: #4a4a54; }
+.history-icon[data-category="Lab result"] { background: #ffefe3; color: #ae460d; }
+.history-icon[data-category="Imaging"] { background: #e7efff; color: #2555a6; }
+.history-icon[data-category="Prescription"] { background: #e2f3ee; color: #15674f; }
+.history-icon[data-category="Clinical note"] { background: #f2ebfb; color: #71499c; }
+.history-timeline .history-icon { border-radius: 50%; z-index: 1; box-shadow: 0 0 0 5px white; }
+.history-timeline li:not([data-month-start]) .history-row::before,
+.history-timeline li:has(+ li:not([data-month-start])) .history-row::after {
+  content: ''; position: absolute; left: var(--line-x, 20px); border-left: 1px solid #d4d4da;
+}
+.history-row::before { top: 0; bottom: calc(100% - var(--line-y, 50%)); }
+.history-row::after { bottom: 0; top: var(--line-y, 50%); }
+.history-files li + li { border-top: 1px solid #eeeef1; }
+.history-detail { min-width: 0; flex: 1; }
+.history-detail strong { display: block; font-weight: 600; overflow-wrap: anywhere; margin: 2px 0; }
+.history-detail p { display: flex; flex-wrap: wrap; column-gap: 14px; }
+.history-row button { flex: none; }
+.history-row button svg { display: inline; vertical-align: text-bottom; }
+.history-row button span { margin-left: 7px; }
+@media (hover: hover) and (pointer: fine) {
+  .history-views button[aria-pressed=false]:hover { color: #111113; background: #e8e8ec; }
+}
+@container (max-width: 580px) {
+  .history-toolbar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .history-views button { flex: 1; padding-inline: 5px; min-height: 44px; gap: 5px; }
+  .history-row { gap: 10px; align-items: flex-start; }
+  .history-icon { width: 34px; height: 34px; }
+  .history-timeline { --line-x: 16px; --line-y: 34px; }
+  .history-detail p { display: grid; }
+  .history-row button.btn-secondary { width: 44px; min-height: 44px; padding: 0; }
+  .history-row button span { display: none; }
+}
+
+/* Leave the Firebase demo warning visible without covering navigation or file actions. */
+@media (max-width: 1023px) {
+  body:has(.firebase-emulator-warning) .vault-mobile-nav { bottom: 48px; }
+  body:has(.firebase-emulator-warning) .vault-main { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+}

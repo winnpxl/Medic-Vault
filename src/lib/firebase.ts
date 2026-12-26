@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app';
-import { getAuth, browserLocalPersistence, setPersistence } from 'firebase/auth';
+import { getAuth, browserLocalPersistence, connectAuthEmulator, setPersistence } from 'firebase/auth';
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -12,6 +12,8 @@ const firebaseConfig = {
 
 export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const localDemo = import.meta.env.DEV && firebaseConfig.projectId === 'demo-medic-vault';
+if (localDemo) connectAuthEmulator(auth, 'http://127.0.0.1:9099');
 
 // Keep the session in localStorage (see lib/session.ts, which reads it to skip the landing page).
 setPersistence(auth, browserLocalPersistence).catch((error) => {
