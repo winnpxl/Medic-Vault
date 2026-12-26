@@ -11,6 +11,7 @@ const firebaseAuthDomain = process.env.VITE_FIREBASE_AUTH_DOMAIN;
 // In development, Vite needs inline scripts (React refresh preamble) and websockets (HMR).
 function contentSecurityPolicy() {
   const dev = !config.isProduction;
+  const demo = dev && config.firebaseProjectId === 'demo-medic-vault';
   return {
     useDefaults: true,
     directives: {
@@ -19,11 +20,13 @@ function contentSecurityPolicy() {
         "'self'",
         "https://*.googleapis.com",
         "https://apis.google.com",
+        ...(demo ? ["http://127.0.0.1:9099", "http://127.0.0.1:8092"] : []),
         ...(dev ? ["ws:", "wss:"] : []),
       ],
       frameSrc: [
         "'self'",
         "https://accounts.google.com",
+        ...(demo ? ["http://127.0.0.1:9099"] : []),
         ...(firebaseAuthDomain ? [`https://${firebaseAuthDomain}`] : []),
       ],
       imgSrc: ["'self'", "data:", "blob:", "https:"],

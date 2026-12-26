@@ -43,6 +43,18 @@ workspaceApi.post('/workspaces/organizations', route(async (req, res) => {
   await audit(req, 'organization.submitted', id);
   res.status(201).json({ ...result, role: 'owner' });
 }));
+workspaceApi.use('/workspaces/:wid/patients', (_req, res, next) => {
+  res.set('Cache-Control', 'private, no-store');
+  next();
+});
+workspaceApi.get('/workspaces/:wid/patients/:pid', route(async (req, res) => {
+  const { workspace, recordAccess: grant, role } = await recordAccess(req);
+  const [patient] = await db.select().from(workspacePatients).where(and(
+    eq(workspacePatients.workspaceId, workspace.id), eq(workspacePatients.id, String(req.params.pid)),
+  ));
+  if (!patient) throw new HttpError(404, 'Record unavailable.');
+  res.json({ ...patient, canEdit: workspace.kind === 'personal' ? role === 'owner' : grant === 'edit' });
+}));
 workspaceApi.get('/workspaces/:wid/patients', route(async (req, res) => {
   const { workspace: ws } = await recordAccess(req);
   const archived = req.query.archived === 'true';

@@ -1,5 +1,5 @@
 import type { Firestore } from 'firebase/firestore';
-import { app } from './firebase';
+import { app, localDemo } from './firebase';
 
 type FirestoreModule = typeof import('firebase/firestore');
 
@@ -23,6 +23,7 @@ export function loadFirestore() {
       console.warn('Firestore persistent cache unavailable, using memory cache', error);
       db = fs.getFirestore(app);
     }
+    if (localDemo) fs.connectFirestoreEmulator(db, '127.0.0.1', 8092);
     return { fs, db };
   });
   return loading;
