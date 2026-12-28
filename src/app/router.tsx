@@ -11,6 +11,8 @@ const AuthScreen = lazy(() => import('../components/auth/AuthScreen').then((m) =
 const WorkspaceGate = lazy(() => import('./WorkspaceGate').then((m) => ({ default: m.WorkspaceGate })));
 const page = (name: keyof typeof import('./pages')) =>
   lazy(() => import('./pages').then((m) => ({ default: m[name] as ComponentType })));
+const ProfessionalPage = lazy(() => import('./ProfessionalPage'));
+const ProvidersPage = lazy(() => import('./Connections').then(m => ({ default: m.ProvidersPage })));
 const DashboardPage = page('DashboardPage');
 const PatientsPage = page('PatientsPage');
 const PatientProfilePage = page('PatientProfilePage');
@@ -128,6 +130,8 @@ export function createAppRouter() {
             { index: true, element: <PageLoadable><DashboardPage /></PageLoadable> },
             { path: 'organization', element: <PageLoadable><DashboardPage /></PageLoadable> },
             { path: 'join', element: <PageLoadable><InvitationPage /></PageLoadable> },
+            { path: 'professional', element: <PageLoadable><ProfessionalPage /></PageLoadable> },
+            { path: 'providers', element: <PageLoadable><ProvidersPage /></PageLoadable> },
             { path: 'patients', element: <PageLoadable><PatientsPage /></PageLoadable> },
             { path: 'patients/:patientId', element: <PageLoadable><PatientProfilePage /></PageLoadable> },
             { path: 'departments', element: <PageLoadable><DepartmentsPage /></PageLoadable> },

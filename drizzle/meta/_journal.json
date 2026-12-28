@@ -50,6 +50,20 @@
       "when": 1798152256320,
       "tag": "0006_patient_documents",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798394026709,
+      "tag": "0007_patient_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798445579054,
+      "tag": "0008_practice_eligibility",
+      "breakpoints": true
     }
   ]
 }

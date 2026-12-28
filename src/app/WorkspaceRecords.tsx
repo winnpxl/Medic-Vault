@@ -1,3 +1,4 @@
+import { ChartInvitation } from './Connections';
 import { PatientDocuments } from './PatientDocuments';
 import { useAuth } from '../contexts/AuthContext';
 import { DropdownField } from '../components/common/DropdownField';
@@ -23,6 +24,7 @@ function RecordScreen({ dashboard }: { dashboard: boolean }) {
   const { user } = useAuth();
   const { patientId } = useParams();
   const navigate = useNavigate();
+  const [accessAttempt, setAccessAttempt] = useState(0);
   const [denied, setDenied] = useState(false);
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState('');
@@ -36,7 +38,7 @@ function RecordScreen({ dashboard }: { dashboard: boolean }) {
   const organization = ws?.kind === 'organization';
   const base = '/workspaces/' + encodeURIComponent(ws?.id || '') + '/patients';
   const query = useQuery({
-    queryKey: ['workspace-patients', ws?.id, user?.uid, patientId ?? (dashboard ? 'overview' : 'list')],
+    queryKey: ['workspace-patients', ws?.id, user?.uid, patientId ?? (dashboard ? 'overview' : 'list'), accessAttempt],
     queryFn: async ({ signal }) => {
       if (!patientId) return workspaceRequest<RecordData[]>(base + '?archived=true', 'GET', undefined, signal);
       const patient = await workspaceRequest<RecordData>(base + '/' + encodeURIComponent(patientId), 'GET', undefined, signal);
@@ -47,8 +49,9 @@ function RecordScreen({ dashboard }: { dashboard: boolean }) {
   const record = organization && !patientId ? undefined : query.data?.[0];
   const canEdit = record?.canEdit ?? (organization ? ws?.recordAccess === 'edit' : ws?.role === 'owner');
   const unavailable = denied || accessLost(query.error) || (patientId && query.isSuccess && !record);
-  async function retryAccess() {
-    await query.refetch();
+  function retryAccess() {
+    // Remount only with fresh permissions, even if the old query is still cached.
+    setAccessAttempt(attempt => attempt + 1);
     setDenied(false);
   }
   function reportError(e: unknown) {
@@ -99,6 +102,7 @@ function RecordScreen({ dashboard }: { dashboard: boolean }) {
     <p role="alert">Check the selected workspace and your record permissions. Contact the workspace owner if you need access.</p>
     <div className="flex flex-wrap gap-3">
       <button className="btn-primary" disabled={query.isFetching} onClick={retryAccess}>Retry</button>
+      {ws?.identityDemo && organization && <Link className="btn-secondary" to="/app/professional">Check practice status</Link>}
       <Link className="btn-secondary" to={patientId ? paths.patients() : dashboard ? paths.settings() : paths.dashboard()}>
         {patientId ? organization ? 'Back to registry' : 'My record' : dashboard ? 'My profile' : 'Workspace overview'}
       </Link>
@@ -130,6 +134,9 @@ function RecordScreen({ dashboard }: { dashboard: boolean }) {
               </>}
           </div>
         </article> : <p>No matching record. <button className="btn-secondary" onClick={() => setSearch('')}>Clear search</button></p>}
+        {ws?.identityDemo && organization && patientId && user && canEdit && matchesSearch(record) &&
+          <ChartInvitation key={record.version} uid={user.uid} path={base + '/' + encodeURIComponent(patientId) + '/connection'}
+            version={record.version} archived={!!record.archivedAt} onAccessLost={() => setDenied(true)} />}
         {!dashboard && ws && user && matchesSearch(record) &&
           <PatientDocuments onAccessLost={() => setDenied(true)} workspaceId={ws.id} workspaceName={ws.name} uid={user.uid} patient={record} canEdit={canEdit} />}
       </> : <div className="glass-card record-empty"><div className="record-empty-icon"><FileHeart size={28} /></div><div><h2 className="text-xl font-bold">{organization ? 'Select a patient or create a record' : 'No personal record yet'}</h2><p>{organization ? 'Use the registry below. Records are saved to the active organization.' : 'Start with your name and age. You can update or archive your record whenever you need.'}</p></div><button disabled={!canEdit} className="btn-primary" onClick={() => setEditing(true)}><Plus size={16} />{organization ? 'Add patient' : 'Create my record'}</button></div>}

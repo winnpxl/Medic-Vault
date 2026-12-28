@@ -63,6 +63,7 @@ it('hides the chart when download access is withdrawn and lets the user recheck'
   expect(screen.queryByText(/Sample A|report.pdf/)).toBeNull();
   fireEvent.click(screen.getByText('Retry'));
   expect(await screen.findByText('report.pdf')).toBeVisible();
+  expect(workspaceRequest).toHaveBeenCalledTimes(4);
   expect(screen.queryByText('Add document')).toBeNull();
   expect(screen.queryByText('Edit patient')).toBeNull();
 });

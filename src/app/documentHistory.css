@@ -62,9 +62,3 @@
   .history-row button.btn-secondary { width: 44px; min-height: 44px; padding: 0; }
   .history-row button span { display: none; }
 }
-
-/* Leave the Firebase demo warning visible without covering navigation or file actions. */
-@media (max-width: 1023px) {
-  body:has(.firebase-emulator-warning) .vault-mobile-nav { bottom: 48px; }
-  body:has(.firebase-emulator-warning) .vault-main { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
-}
