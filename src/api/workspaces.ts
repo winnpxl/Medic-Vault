@@ -1,6 +1,6 @@
 import { RequestError } from './recordErrors';
 import { auth } from '../lib/firebase';
-export interface Workspace { id: string; name: string; kind: 'personal' | 'organization'; role: string; recordAccess?: string; status: string; details: Record<string, string>; }
+export interface Workspace { id: string; name: string; kind: 'personal' | 'organization'; role: string; recordAccess?: string; identityDemo?: boolean; status: string; details: Record<string, string>; }
 export async function workspaceRequest<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
   if (!auth.currentUser) throw new RequestError(401, 'Your session ended. Sign in again.');
   const token = await auth.currentUser.getIdToken();

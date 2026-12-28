@@ -1,6 +1,6 @@
 # Medic Vault — Information architecture and UX flows
 
-**Living product reference · v1.1 · 26 December 2026**\
+**Living product reference · v1.3 · 28 December 2026**\
 **Audience** — Product, design, engineering and Codex sessions working on Medic Vault.\
 **Repository location** — `MEDIC_VAULT_IA_UX.md`. All source paths below start at the repository root.
 
@@ -9,11 +9,11 @@
 
 ## 01 · Start here
 
-**Current checkpoint** — S1 works locally. Personal and institution records now show the same authorised files in Timeline and Documents. Patient–clinic connections and a clinical inbox remain future work.
+**Current checkpoint** — S1 is merged. The local S2 demo supports two-step patient connections and doctor eligibility checks across practices. Neither grants chart or file access. Credential review and clinical work remain open.
 
 **First outcome to prove** — A patient shares one selected report with a named doctor at a clinic. The doctor reviews it, records a next step and sends it back. The patient can see the response. The clinic can find unresolved cases without opening every chart.
 
-**Recommended next build** — Prepare S2 by agreeing how to confirm a patient match and verify a practitioner’s authority at each practice. See [the current handoff](#restart).
+**Recommended next build** — Continue D01 with a synthetic credential submission and independent review. Keep live clinical actions disabled pending policy review. See [the current handoff](#restart).
 
 | When you need to… | Go to |
 |---|---|
@@ -31,14 +31,16 @@
 <a id="baseline"></a>
 ## 02 · What exists today
 
-Rechecked local `main` at `a8d8151` with the existing landing, authentication and workspace edits and the new S1 work. GitHub and the Railway readiness endpoint reported `a405b8d`. This section describes the working tree. The local sign-in changes and S1 are unpublished. All journey tests used synthetic data.
+GitHub `main` at `afd6dac` contains the sign-in and S1 work from PR #21. The checkout still points at `a8d8151` with those edits in the working tree. The S2 demo is local. All tests used synthetic data.
 
 | Surface | Current behaviour | Missing transition |
 |---|---|---|
-| Entry | `/`, `/signup`, `/login`. Protected destinations return through authentication. Email verification gates workspace access. | A doctor needs a professional entry and credential review path. |
+| Entry | `/`, `/signup`, `/login`. Protected destinations return through authentication. Email verification gates workspace access. | Professional entry is demo-only. Credential intake and review remain open. |
 | Workspace | `/app` opens Overview under the selected workspace, falling back to Personal. The switcher provides setup, join and profile actions. | A deep link needs an unambiguous workspace and safe switching. |
-| Personal | `/app/patients` opens **My record**. Users can create, edit, archive and restore one self-record and browse its uploaded documents. | Clinical events, provider connections, dependents and sharing. |
-| Institution | The same path opens **Patient registry**. Each record link opens `/app/patients/:patientId`. Back and direct visits recheck the patient in the selected workspace. A mismatch gives a safe return. | Care-team assignment, encounters, orders, review queues and referrals. |
+| Personal | `/app/patients` opens **My record**. Users can create, edit, archive and restore one self-record and browse its uploaded documents. | Clinical events, live provider connections, dependents and sharing. |
+| Connections · local demo | An editor invites a verified account from a clinic chart. In Personal, `/app/providers` shows the clinic and lets the patient preview, request help, decline or confirm. The editor attests to a separate identity check before linking. Either party can disconnect. | Live identity evidence, approved reviewer roles, invitation delivery and assisted review operations. |
+| Professional · local demo | The workspace switcher opens `/app/professional`. The doctor sees their credential status, practice membership and assignment status, can check one demo record ID and return to Personal. | Synthetic statuses are preloaded. Submission, independent approval, assignment management, Today and coverage are pending. |
+| Institution | `/app/patients` opens **Patient registry**. Each record link opens `/app/patients/:patientId`. Back and direct visits recheck the patient in the selected workspace. A mismatch gives a safe return. | Care-team assignment, encounters, orders, review queues and referrals. |
 | Documents | **Timeline** groups uploads by month, newest first. **Documents** sorts by filename. Both search the same authorised metadata and support permitted downloads. Active editable records accept PDF, JPEG and PNG up to 4 MiB when storage is enabled. | Production storage is disabled. The upload date and uploader do not establish an event date, issuer or review status. |
 | Administration | `/app/organization` opens review or members for an institution. `/app/join` handles invitations. Account setup is a switcher action. | Professional credentialing, member removal, ownership recovery and department administration. |
 | Activity and account | `/app/activity` has scoped events with server-side role checks. `/app/settings` edits the account profile. | A complete clinical access history and patient-facing sharing controls. |
@@ -53,6 +55,8 @@ Rechecked local `main` at `a8d8151` with the existing landing, authentication an
 | Which screens are actually reachable? | `src/app/router.tsx`, `src/app/pages.tsx`, `src/app/WorkspaceGate.tsx`, `src/app/AppLayout.tsx` |
 | What does the user do with a chart or file? | `src/app/WorkspaceRecords.tsx`, `src/app/PatientDocuments.tsx`, `src/app/DocumentHistory.tsx`, `src/app/WorkspaceActivity.tsx` |
 | Who can administer an institution or access records? | `src/app/OrganizationConsole.tsx`, `server/workspaces.ts`, `server/recordAccess.ts`, `server/review-organization.ts` |
+| How does the P03 demo work? | `server/connections.ts`, `src/app/Connections.tsx`, `shared/connections.ts`, `server/connections.test.ts`, `src/app/Connections.smoke.test.tsx` |
+| How does the D01 check work? | `server/professional.ts`, `shared/professional.ts`, `src/app/ProfessionalPage.tsx`, `server/professional.test.ts`, `src/app/ProfessionalPage.smoke.test.tsx` |
 | What is persisted? | `server/db/schema.ts`, `drizzle/`, `server/documents.ts`, `server/documentStorage.ts`, `src/api/workspaces.ts` |
 | What has been tested? | `notes/TEST_RESULTS.md`, `server/index.test.ts`, `server/documents.test.ts`, `src/app/PatientDocuments.smoke.test.tsx`, `src/App.smoke.test.tsx` |
 | Which prior decisions matter? | `notes/FOUNDATION_IMPLEMENTATION.md`, `notes/ORGANIZATION_OPERATIONS.md`, `notes/PRODUCT_BLUEPRINT.md`, `notes/design-dna.md` |
@@ -312,8 +316,8 @@ Use synthetic fixtures only. Example set — Amaka and another patient with a si
 | T01 | Upload a report, retry the same operation, refresh and open it from both views. | Exactly one stored item and one timeline entry. Dates and source labels are truthful. |
 | T02 | Switch between two charts, then from the clinic to Personal, including during a slow request. | No previous patient content flashes or persists. Back and refresh show the intended context or a safe denial. |
 | T03 | Try read-only, archived, no-grant, revoked and unrelated-account access. | UI and server respect existing restrictions. No unauthorised file access. A failed load cannot look like an empty chart. |
-| T04 | Enter an ambiguous patient match, then try to connect the wrong account. | No automatic merge or extra disclosure. Record stays usable locally pending review. |
-| T05 | Use a pending institution, wrong-email invitation or expired credential. | No new clinical authority. The user can recover or return to Personal. |
+| T04 | Create two similarly named charts. Invite one verified address. Try another account, request help, then try clinic approval without patient confirmation. | Only the intended account sees the clinic. No chart details, merge, or approval on an uncertain match. The clinic can still use the chart. Restart with a fresh invitation after review. |
+| T05 | Repeat with a pending institution, revoked edit grant, wrong email and expired invitation. For D01 check a doctor at two practices with one linked chart. Expire the credential, suspend one practice membership, revoke an assignment and retry with a different chart. | No new authority, file access or membership. The patient can withdraw. Personal stays usable. Only a current credential, active practice and membership, and a current assignment for that exact chart pass the demo check. |
 | T06 | Share one item with the doctor at A. Try B, another item and a second recipient. | Only the selected version is accessible in A. Opening creates the correct history event. |
 | T07 | Withdraw or expire a share after inbox delivery and before download. | Fresh reads fail. Review remains unresolved with a safe next action. |
 | T08 | Open a report without reviewing it, then sign a response and simulate failed delivery. | Separate review and communication states. A responsible person owns the failed contact. |
@@ -333,14 +337,15 @@ Use synthetic fixtures only. Example set — Amaka and another patient with a si
 
 | Field | Last recorded value |
 |---|---|
-| Snapshot | 26 December 2026 · local `main` at `a8d8151` plus uncommitted landing, sign-in, workspace, S1 and reference changes. GitHub `main` and Railway both reported `a405b8d`. The remote already includes the landing work. Reconcile the checkout before publishing. |
-| Current stage | S1 complete locally for document history in P01–P02 and the existing institution chart. No new sharing or clinical authority. S0 production checks below remain open. |
-| Changes | `src/app/WorkspaceRecords.tsx`, `WorkspaceGate.tsx`, `PatientDocuments.tsx`, `DocumentHistory.tsx`, `documentHistory.css`, the request helpers under `src/api/`, `server/workspaces.ts` and `server/documents.ts`. No schema change. |
-| Decision · 26 December 2026 | The existing chart URL identifies the requested patient. The server checks the active workspace and record grant on detail access. Earlier local selection could survive navigation or show the personal record for an unrelated detail link. Both views use upload timestamps and uploader attribution only. A document ID orders tied timestamps. |
-| Automated evidence | 32 baseline tests. After S1, `npm run lint`, `npm test` (39 tests across 8 files), the production build and `git diff --check` passed. Added checks in `server/documents.test.ts`, `src/app/PatientDocuments.smoke.test.tsx` and `src/app/WorkspaceRecords.smoke.test.tsx`. |
-| Walkthrough evidence | Chromium at 1360 and 375 px with emulator authentication, local Postgres via PGlite and sample files. T01 verified retry deduplication, refresh and byte-matched downloads from each view. T02 covered two charts, delayed listing, Personal, Back and refresh. T03 covered view-only, archived and no-grant users, and a simulated revoked download. A component test covered retry after denial. Server tests covered actual grant changes and unrelated accounts. Keyboard search and view switching passed at 1440, 768 and 320 px. |
-| Open checks | Railway reported a ready database but no document bucket. Verify private storage, scanner, live authentication, revocation and recovery with synthetic data before pilot use. Physical devices and screen readers remain untested. The walkthrough used existing records and did not repeat all account onboarding steps. |
-| Next bounded task | S2 preparation for P03 and D01. Start with `server/recordAccess.ts` and `server/db/schema.ts`. Resolve decisions A and B below, then specify T04 and T05 for ambiguous matches and denied practice access before implementing linking. |
+| Snapshot | 28 December 2026 · GitHub main at `afd6dac`. Local main at `a8d8151` retains earlier edits and both S2 increments. Compare against GitHub before publishing. |
+| Current stage | S2 · P03 and part of D01. The identity demo is enabled in tests or with local PGlite, the demo project and Firebase Auth emulator. It grants no new record access. |
+| Decision · 27 December 2026 | For synthetic P03 and I03 only, match an invitation to a verified email in Personal, then bind the reply to the account. This tests consent without issuing links or exposing patient names. One outstanding request or connection per chart and address at a clinic. Invitations expire after seven days. A changed chart or uncertain match requires removal and a fresh invitation. An editor simulates the registration check. A and B remain open for real use. |
+| Decision · 28 December 2026 | For synthetic D01 and I06, separate credential status and expiry, active institution, clinical membership and an unrevoked, unexpired assignment to a specific active chart. Existing administrative roles, record grants and patient links do not establish eligibility. A check is a snapshot. Existing record permissions remain independent, including during suspension. Decision B is open for live use. |
+| Changes | Migration `0008_practice_eligibility`, `server/db/schema.ts`, `server/professional.ts`, `server/workspaces.ts`, `shared/professional.ts`, `src/app/ProfessionalPage.tsx`, `professional.css`, routing and workspace navigation. P03 and D01 share the local demo flag. Direct visits now reserve mobile navigation space for the emulator warning. |
+| Automated evidence | 56 tests across 12 files passed locally with PGlite. Added six server and four UI cases. T05 covers wrong scope, expiry, suspension, revocation, archived charts, linked chart isolation, membership removal, fresh checks and recovery. Type checking, production build, migration drift and whitespace checks passed. |
+| Walkthrough evidence | Chromium at 1340, 375 and 320 px with synthetic accounts. Switched practices, checked assigned and unassigned IDs, verified expired and suspended states and returned to Personal from a denied organisation. Checked keyboard submission, narrow layout, direct reload and demo warning placement. |
+| Open checks | Credentials, membership and assignments were seeded. No reviewer workflow, live clinical authorisation, automatic coverage, physical-device or screen-reader validation. S0 live authentication, storage, scanning, revocation and recovery remain open. No deployment. |
+| Next bounded task | S2 · D01 credential submission and independent review in the local demo. Start at `server/professional.ts` and `server/review-organization.ts`. Use synthetic evidence only. Test pending, request for information, resubmission, independent decision, self-review denial and audit history. Approval alone must never create an assignment or widen chart access. |
 
 ### Decisions to resolve before dependent work
 

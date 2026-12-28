@@ -1,10 +1,13 @@
+import { professionalApi } from './professional';
+import { config } from './config';
+import { connectionApi } from './connections';
 import { documentApi } from './documents';
 import { recordAccess, route } from './recordAccess';
 import { Router, type Request } from 'express';
 import { and, desc, eq, isNull } from 'drizzle-orm';
 import { randomUUID, randomBytes, createHash } from 'node:crypto';
 import { z } from 'zod';
-import { db } from './db/client';
+import { db, dbDriver } from './db/client';
 import { workspaces, memberships, workspacePatients, invitations, verificationReviews } from './db/schema';
 import { HttpError } from './errors';
 import { logAuditEvent } from './repositories/audit-repository';
@@ -14,6 +17,13 @@ workspaceApi.use((req, _res, next) => {
   if (!req.user?.emailVerified) { next(new HttpError(403, 'Verify your email before opening a workspace.')); return; }
   next();
 });
+// S2 is restricted to isolated synthetic data while reviewer policies are pending.
+const identityDemo = !config.isProduction && dbDriver === 'pglite'
+    && config.firebaseProjectId === 'demo-medic-vault' && process.env.FIREBASE_AUTH_EMULATOR_HOST === '127.0.0.1:9099';
+if (config.isTest || identityDemo) {
+  workspaceApi.use(connectionApi);
+  workspaceApi.use('/me/professional', professionalApi);
+}
 workspaceApi.use(documentApi);
 async function audit(req: Request, action: string, id: string) {
   await logAuditEvent({ actorUid: req.user!.uid, actorEmail: req.user!.email, actorRole: 'workspace_owner', action, resourceType: 'workspace', resourceId: id });
@@ -28,7 +38,7 @@ workspaceApi.get('/workspaces', route(async (req, res) => {
   });
   const rows = await db.select({ workspace: workspaces, role: memberships.role, recordAccess: memberships.recordAccess }).from(workspaces)
     .innerJoin(memberships, and(eq(memberships.workspaceId, workspaces.id), eq(memberships.uid, uid)));
-  res.json(rows.map(r => ({ ...r.workspace, role: r.role, recordAccess: r.recordAccess })));
+  res.json(rows.map(r => ({ ...r.workspace, role: r.role, recordAccess: r.recordAccess, identityDemo: identityDemo || undefined })));
 }));
 const organizationInput = z.object({ name: z.string().trim().min(2).max(160), institutionType: z.enum(['Hospital', 'Clinic', 'Other health institution']), country: z.string().trim().min(2).max(100), locality: z.string().trim().min(1).max(100), contactEmail: z.email(), authority: z.string().trim().min(10).max(1000) }).strict();
 workspaceApi.post('/workspaces/organizations', route(async (req, res) => {

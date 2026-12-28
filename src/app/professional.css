@@ -1,0 +1,42 @@
+.workspace-page.professional { max-width: 800px; font-size: 14px; overflow-wrap: anywhere; }
+.professional > * + * { margin-top: 22px; }
+.professional > header { margin-top: 8px; }
+.professional p, .professional header p { max-width: 64ch; color: #565660; text-wrap: pretty; }
+.professional .pro-link, .pro-bar, .pro-bar span, .pro-status, .pro-options, .pro-form, .pro-detail dl > div {
+  display: flex; align-items: center; gap: 8px;
+}
+.professional .pro-link { flex: none; white-space: nowrap; min-height: 42px; color: #39393f; font-weight: 500; }
+.professional :is(button,input):focus-visible { outline: 2px solid #b74a07; outline-offset: 3px; }
+.professional button:disabled { opacity: .6; cursor: default; }
+.pro-bar { justify-content: space-between; border-block: 1px solid #dedee4; font-size: 13px; padding-block: 5px; color: #575760; }
+.professional svg { flex: none; }
+.pro-credential { display: grid; align-items: center; gap: 12px; grid-template-columns: auto 1fr auto; }
+.pro-credential > svg { color: #a44b0a; }
+.pro-credential p { margin-top: 3px; }
+.pro-status { color: #88420a; font-weight: 500; gap: 5px; }
+.professional .ok { color: #166047; }
+.pro-options { flex-wrap: wrap; margin-block: 12px 16px; }
+.pro-options button { min-height: 44px; padding: 9px 15px; border: 1px solid #d7d7dd; border-radius: 8px; background: #fff; }
+.pro-options button[aria-pressed=true] { background: #292929; color: #fff; border-color: #292929; }
+.pro-detail { padding: var(--panel-padding); }
+.pro-detail dl { margin: 12px 0 18px; }
+.pro-detail dl > div { justify-content: space-between; padding-block: 12px; border-bottom: 1px solid #eeeeef; }
+.pro-detail dd { flex-shrink: 0; }
+.pro-form { gap: 12px; align-items: end; margin-top: 16px; }
+.pro-form label { min-width: 0; flex: 1; }
+.pro-form input { width: 100%; display: block; }
+.pro-detail form p { margin-top: 12px; }
+.professional .pro-checked { font-size: 12px; margin-top: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .pro-options button[aria-pressed=false]:hover { background: #f3f3f6; }
+  .professional .pro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 540px) {
+  .professional > * + * { margin-top: 16px; }
+  .pro-credential { grid-template-columns: auto 1fr; gap: 8px; align-items: start; }
+  .pro-credential .pro-status { grid-column: 2; }
+  .pro-options button { flex: 1 1 125px; }
+  .pro-form { align-items: stretch; flex-direction: column; }
+  .professional .pro-form input { font-size: 16px; }
+  .professional .pro-form button { min-height: 44px; }
+}

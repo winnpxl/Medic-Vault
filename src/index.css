@@ -318,3 +318,9 @@ h1,h2,h3 { text-wrap: balance; }
   .workspace-root .btn-primary,
   .workspace-root .btn-secondary { min-height: 44px; padding-block: 11px; }
 }
+
+/* Leave the Firebase demo warning visible without covering navigation or file actions. */
+@media (max-width: 1023px) {
+  body:has(.firebase-emulator-warning) .vault-mobile-nav { bottom: 48px; }
+  body:has(.firebase-emulator-warning) .vault-main { padding-bottom: calc(124px + env(safe-area-inset-bottom)); }
+}

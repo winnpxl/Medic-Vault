@@ -22,6 +22,13 @@ export function WorkspaceGate({ children }: { children?: ReactNode }) {
   const verified = !!user && (user.emailVerified === true || verifiedUid === user.uid);
   const query = useQuery({ enabled: verified, queryKey: ['workspaces', user?.uid], queryFn: () => workspaceRequest<Workspace[]>('/workspaces'), retry: 1, refetchOnWindowFocus: 'always' });
   const workspace = query.data?.find(w => w.id === selected) || query.data?.find(w => w.kind === 'personal');
+  function openPersonal() {
+    const personal = query.data?.find(w => w.kind === 'personal');
+    if (!personal) return;
+    setSelected(personal.id);
+    sessionStorage.setItem(`workspace:${user?.uid}`, personal.id);
+    go('/app');
+  }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError('');
     const fields = Object.fromEntries(new FormData(event.currentTarget));
@@ -49,12 +56,16 @@ export function WorkspaceGate({ children }: { children?: ReactNode }) {
         go('/app');
       }}>
         {query.data?.map(w => <option key={w.id} value={w.id}>{w.name} · {w.kind === 'personal' ? 'Personal' : 'Organization'} · {w.role}</option>)}
-      </DropdownField>{workspace?.kind === 'organization' && <button className="btn-secondary" onClick={() => { const personal = query.data?.find(w => w.kind === 'personal'); if (personal) { setSelected(personal.id); sessionStorage.setItem(`workspace:${user?.uid}`, personal.id); } go('/app'); }}>Personal workspace</button>}<button className="btn-secondary" onClick={() => { setSetup(!setup); sessionStorage.removeItem('account-intent'); }}>{setup ? 'Cancel setup' : 'Set up an organization'}</button><button className="btn-secondary" onClick={() => go('/app/settings')}>My profile</button><button className="btn-secondary" onClick={() => go('/app/join')}>Join organization</button>{workspace?.kind === 'organization' && <button className="btn-secondary" onClick={() => go('/app/organization')}>Organization & members</button>}
+      </DropdownField>{workspace?.kind === 'organization' && <button className="btn-secondary" onClick={openPersonal}>Personal workspace</button>}<button className="btn-secondary" onClick={() => { setSetup(!setup); sessionStorage.removeItem('account-intent'); }}>{setup ? 'Cancel setup' : 'Set up an organization'}</button><button className="btn-secondary" onClick={() => go('/app/settings')}>My profile</button><button className="btn-secondary" onClick={() => go('/app/join')}>Join organization</button>{workspace?.kind === 'organization' && <button className="btn-secondary" onClick={() => go('/app/organization')}>Organization & members</button>}
+      {workspace?.identityDemo && <button className="btn-secondary" onClick={event => {
+        event.currentTarget.closest('details')?.removeAttribute('open');
+        go('/app/professional');
+      }}>Professional profile</button>}
     </div></details>
     {setup ? <AppLayout> <form onSubmit={submit} className="workspace-page page-setup space-y-5 overflow-auto"><h1 className="text-2xl font-bold">Hospital, clinic, or health institution</h1><p className="text-gray-400">Your personal account stays separate. These details are saved as a pending organization submission. Manual review is not instant. Member and patient access are not activated while review operations are being prepared.</p>
       {[['name','Organization name'],['country','Country'],['locality','City or locality'],['contactEmail','Organization contact email'],['authority','Your role and authority to set up this institution']].map(([name,label]) => <label className="block" key={name}>{label}<input name={name} required minLength={name === 'authority' ? 10 : 2} maxLength={name === 'authority' ? 1000 : 160} type={name === 'contactEmail' ? 'email' : 'text'} className="input-field mt-1" /></label>)}
       <label className="block">Institution type<DropdownField name="institutionType" className="input-field"><option>Hospital</option><option>Clinic</option><option>Other health institution</option></DropdownField></label>
       <p role="alert">{error}</p><button className="btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save organization for review'}</button>
-    </form></AppLayout> : workspace?.kind === 'organization' && !location.pathname.endsWith('/settings') && !location.pathname.endsWith('/join') && (workspace.status !== 'active' || location.pathname.endsWith('/organization')) ? <AppLayout><OrganizationConsole key={workspace.id} workspace={workspace} refresh={() => query.refetch()} /></AppLayout> : <div className="flex-1 min-h-0" key={workspace?.id}>{children ?? <AppLayout />}</div>}
+    </form></AppLayout> : workspace?.kind === 'organization' && !location.pathname.endsWith('/settings') && !location.pathname.endsWith('/join') && !(workspace.identityDemo && location.pathname === '/app/professional') && (workspace.status !== 'active' || location.pathname.endsWith('/organization')) ? <AppLayout><OrganizationConsole key={workspace.id} workspace={workspace} refresh={() => query.refetch()} /></AppLayout> : <div className="flex-1 min-h-0" key={workspace?.id}>{children ?? <AppLayout openPersonal={openPersonal} />}</div>}
   </div></WorkspaceContext.Provider>;
 }

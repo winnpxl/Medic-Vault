@@ -61,6 +61,7 @@ export const memberships = pgTable("memberships", {
   workspaceId: text("workspace_id").notNull().references(() => workspaces.id),
   uid: text("uid").notNull(),
   role: text("role").notNull(),
+  practiceStatus: text("practice_status", { enum: ["none", "active", "suspended"] }).notNull().default("none"),
   recordAccess: text("record_access").notNull().default("none"),
 }, (t) => [index("membership_user_idx").on(t.uid), uniqueIndex("membership_workspace_user_unique").on(t.workspaceId, t.uid)]);
 export const workspacePatients = pgTable("workspace_patients", {
@@ -110,4 +111,53 @@ export const patientDocuments = pgTable("patient_documents", {
   }),
   uniqueIndex("patient_document_content").on(t.patientId, t.checksum),
   index("document_ready_idx").on(t.readyAt, t.createdAt),
+]);
+
+// A connection has no effect on workspace membership or record grants.
+export const patientConnections = pgTable("patient_connections", {
+  id: text("id").primaryKey(),
+  workspaceId: text("workspace_id").notNull(),
+  patientId: text("patient_id").notNull(),
+  chartVersion: integer("chart_version").notNull(),
+  email: text("email").notNull(),
+  invitedBy: text("invited_by").notNull(),
+  patientUid: text("patient_uid"),
+  status: text("status", { enum: ["invited", "review", "confirmed", "connected"] }).notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+}, (t) => [
+  foreignKey({
+    name: "connection_workspace_patient_fk",
+    columns: [t.workspaceId, t.patientId],
+    foreignColumns: [workspacePatients.workspaceId, workspacePatients.id],
+  }),
+  uniqueIndex("connection_chart").on(t.workspaceId, t.patientId),
+  uniqueIndex("connection_email").on(t.email, t.workspaceId),
+  uniqueIndex("connection_subject").on(t.patientUid, t.workspaceId),
+]);
+
+// D01 demo. These rows describe eligibility only. They never grant record access.
+export const professionalCredentials = pgTable("professional_credentials", {
+  uid: text("uid").primaryKey(),
+  status: text("status", { enum: ["pending", "verified", "suspended", "rejected"] }).notNull().default("pending"),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+});
+
+export const clinicalAssignments = pgTable("clinical_assignments", {
+  workspaceId: text("workspace_id").notNull(),
+  uid: text("uid").notNull(),
+  patientId: text("patient_id").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
+}, (t) => [
+  foreignKey({
+    name: "assignment_member_fk",
+    columns: [t.workspaceId, t.uid],
+    foreignColumns: [memberships.workspaceId, memberships.uid],
+  }).onDelete("cascade"),
+  foreignKey({
+    name: "assignment_chart_fk",
+    columns: [t.workspaceId, t.patientId],
+    foreignColumns: [workspacePatients.workspaceId, workspacePatients.id],
+  }),
+  uniqueIndex("assignment_member_chart").on(t.workspaceId, t.uid, t.patientId),
 ]);

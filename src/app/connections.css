@@ -1,0 +1,49 @@
+.providers { max-width: 880px; }
+.connection-card, .providers { font-size: 14px; overflow-wrap: anywhere; }
+.connection-card { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.connection-card p, .providers p { max-width: 66ch; color: #575761; text-wrap: pretty; }
+.connection-card [role="alert"], .providers [role="alert"] { color: #9f2920; }
+.connection-line, .connection-invite, .connection-actions, .connection-clinic, .connection-note, .connection-refresh, .connection-check {
+  display: flex; align-items: center; gap: 12px;
+}
+.connection-line, .connection-invite, .connection-actions { flex-wrap: wrap; }
+.connection-line { justify-content: space-between; }
+.connection-clinic svg, .connection-note svg { flex: none; color: #474751; }
+.connection-note { font-size: 13px; padding-block: 14px; border-block: 1px solid #e2e2e7; }
+.connection-empty { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.connection-empty svg { margin-block: 18px 6px; color: #666671; }
+.connection-empty p { margin-bottom: 18px; max-width: 40ch; }
+.connection-invite { align-items: flex-end; }
+.connection-invite label { flex: 1 1 260px; min-width: 0; }
+.connection-invite input { width: 100%; }
+.connection-check { align-items: flex-start; line-height: 1.55; cursor: pointer; }
+.connection-check input { width: 18px; height: 18px; flex: none; accent-color: #242426; }
+.connection-card .connection-actions { gap: 10px; }
+.connection-preview { display: grid; gap: 8px; border-block: 1px solid #e2e2e7; padding-block: 18px; }
+.connection-refresh { font-size: 13px; min-height: 40px; gap: 6px; padding-inline: 8px; border-radius: 6px; }
+.connection-state { background: #f3f3f5; color: #41414c; font-size: 12px; border-radius: 6px; padding: 5px 9px; font-weight: 500; }
+.connection-state.is-connected { color: #125942; background: #e5f6ee; }
+.connection-state:is(.is-invited,.is-confirmed,.is-review) { color: #80400b; background: #fff1dc; }
+:is(.connection-card,.providers) :is(input,button):focus-visible { outline: 2px solid #b44a08; outline-offset: 3px; }
+:is(.connection-card,.providers) button:disabled { cursor: default; opacity: .55; }
+@media (hover:hover) {
+  .connection-refresh:enabled:hover, .workspace-root .connection-card .btn-secondary:enabled:hover { background: #f4f4f6; }
+  .workspace-root .connection-card .btn-primary:enabled:hover { background: #111113; }
+}
+@media (max-width: 540px) {
+  .connection-actions button, .connection-invite button { flex: 1 1 100%; min-height: 44px; }
+  .connection-note { align-items: flex-start; }
+  .connection-note svg { margin-top: 2px; }
+  .workspace-root .connection-invite input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-root .connection-card button:active { transform: none; transition: none; }
+}
+.connection-title { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+.connection-title .connection-refresh { grid-area: 1 / 2; }
+.connection-title p { grid-column: 1 / -1; }
+.providers .connection-title > p { color: #575761; font-size: 14px; margin: 0; }
+@media (max-width: 540px) {
+  .workspace-page.providers > * + * { margin-top: 18px; }
+  .connection-preview { padding-block: 14px; }
+}
